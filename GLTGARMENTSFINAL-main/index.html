@@ -1944,7 +1944,7 @@
             <div id="admin-pickups-panel" class="admin-content-panel admin-surface hidden rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-8 space-y-5">
                 <div>
                     <h2 class="text-lg font-bold text-slate-900">Pickup Appointments Calendar / Schedule Overview</h2>
-                    <p class="text-xs text-slate-500">Daily confirmed pickups, remaining capacity (5 per day), and balance due upon arrival.</p>
+                    <p class="text-xs text-slate-500">Client-selected pickup slots, shop confirmation status, remaining capacity (5 per day), and balance due upon arrival.</p>
                 </div>
                 <div id="admin-pickup-schedule" class="space-y-4"></div>
             </div>
@@ -2676,6 +2676,10 @@
                     <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
                         <div class="text-[10px] font-bold uppercase text-slate-500 mb-1">Status</div>
                         <div class="font-semibold text-slate-800" id="details-status">-</div>
+                    </div>
+                    <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
+                        <div class="text-[10px] font-bold uppercase text-slate-500 mb-1">Pickup Appointment</div>
+                        <div class="font-semibold text-slate-800" id="details-pickup-confirmation">Awaiting client pickup schedule</div>
                     </div>
                 </div>
             </div>
@@ -6620,6 +6624,11 @@
                     refreshPublicCatalog();
                     renderAdminProducts();
                 }
+                if (event.key === ORDERS_STORAGE_KEY) {
+                    loadOrders();
+                    refreshAdminData();
+                    renderClientDashboard();
+                }
             });
         }
 
@@ -7371,13 +7380,30 @@
                 } else if (o.status === STATUS_READY_FOR_PICKUP) {
                     workflowAction = '<span class="text-xs font-semibold text-blue-700">Awaiting client pickup schedule</span>';
                 } else if (o.status.startsWith('Pickup Scheduled:')) {
-                    const appointmentHasPassed = o.pickupDate <= getLocalDateString(new Date());
-                    workflowAction = appointmentHasPassed
-                        ? `<button onclick="advanceOrderWorkflow('${o.joCode}', 'complete')" class="bg-green-100 hover:bg-green-200 text-green-800 px-3 py-2 rounded-lg text-[11px] font-bold whitespace-nowrap">Confirm Pickup Completed</button>`
-                        : '<span class="text-xs font-semibold text-green-700">Pickup scheduled</span>';
+                    if (!o.pickupDate || !o.pickupTime) {
+                        workflowAction = '<span class="text-xs font-semibold text-blue-700">Awaiting client pickup schedule</span>';
+                    } else if (!o.pickupConfirmed) {
+                        workflowAction = `<button onclick="confirmPickupScheduleByAdmin('${o.joCode}')" class="min-h-11 rounded-lg bg-[#0F2A4A] px-3 py-2 text-[11px] font-bold whitespace-nowrap text-white hover:bg-[#173b66]">Confirm Pickup</button>`;
+                    } else {
+                        const appointmentHasPassed = o.pickupDate <= getLocalDateString(new Date());
+                        workflowAction = appointmentHasPassed
+                            ? `<button onclick="advanceOrderWorkflow('${o.joCode}', 'complete')" class="bg-green-100 hover:bg-green-200 text-green-800 px-3 py-2 rounded-lg text-[11px] font-bold whitespace-nowrap">Confirm Pickup Completed</button>`
+                            : '<span class="text-xs font-bold text-emerald-700">Pickup confirmed</span>';
+                    }
                 } else if (o.status === STATUS_COMPLETED) {
                     workflowAction = '<span class="text-xs font-bold text-green-700">Completed</span>';
                 }
+                const hasScheduledPickup = Boolean(o.pickupDate && o.pickupTime && o.status.startsWith('Pickup Scheduled:'));
+                const pickupStatusLabel = o.status === STATUS_COMPLETED && o.pickupDate && o.pickupTime
+                    ? 'Pickup Completed'
+                    : hasScheduledPickup
+                        ? (o.pickupConfirmed ? 'Pickup Confirmed' : 'Awaiting Shop Confirmation')
+                        : '';
+                const pickupStatusClass = o.status === STATUS_COMPLETED
+                    ? 'bg-emerald-100 text-emerald-800'
+                    : o.pickupConfirmed
+                        ? 'bg-emerald-100 text-emerald-800'
+                        : 'bg-amber-100 text-amber-800';
                 return `
                 <tr class="hover:bg-slate-50">
                     <td class="p-3"><input type="checkbox" aria-label="Select order ${escapeHtml(o.joCode)}" ${adminSelectedOrders.has(o.joCode) ? 'checked' : ''} onchange="toggleAdminOrderSelection('${escapeHtml(o.joCode)}',this.checked)"></td>
@@ -7389,7 +7415,7 @@
                         ₱<input type="number" value="${o.totalPrice}" onchange="overrideOrderPrice('${o.joCode}', this.value)" class="w-24 bg-slate-50 border border-slate-200 rounded px-1.5 py-0.5 text-xs font-bold text-slate-900">
                     </td>
                     <td class="p-3 font-semibold text-amber-600">${o.paymentPlan === 'full-payment' ? 'Full payment' : 'Downpayment'}: ₱${o.downpayment.toLocaleString()}<br><span class="text-slate-600">Grand total: ₱${o.totalPrice.toLocaleString()}</span></td>
-                    <td class="p-3 min-w-48"><span class="font-semibold">${o.status}</span>${o.pickupDate ? `<div class="text-[11px] text-slate-500 mt-1">${formatAppointment(o.pickupDate, o.pickupTime)}</div>` : ''}</td>
+                    <td class="p-3 min-w-48"><span class="font-semibold">${escapeHtml(o.status)}</span>${o.pickupDate && o.pickupTime ? `<div class="text-[11px] text-slate-500 mt-1">${escapeHtml(formatAppointment(o.pickupDate, o.pickupTime))}</div>` : ''}${pickupStatusLabel ? `<span class="mt-2 inline-flex rounded-full px-2.5 py-1 text-[10px] font-bold ${pickupStatusClass}">${pickupStatusLabel}</span>` : ''}${o.pickupConfirmedAt && hasScheduledPickup ? `<div class="mt-1 text-[10px] text-slate-500">Confirmed ${new Date(o.pickupConfirmedAt).toLocaleString()}</div>` : ''}</td>
                     <td class="p-3 text-center flex items-center justify-center gap-2">
                         ${workflowAction}
                         <button onclick="openOrderDetails('${o.joCode}')" class="bg-slate-100 hover:bg-slate-200 text-slate-700 p-2 rounded-lg text-xs" title="View Order Details">
@@ -7432,6 +7458,45 @@
             }
         }
 
+        function confirmPickupScheduleByAdmin(joCode) {
+            if (!currentUser || currentUser.role !== 'admin') {
+                showToast('Only an administrator can confirm pickup schedules.', 'error');
+                return;
+            }
+            const order = ordersData.find(item => item.joCode === joCode);
+            if (!order || !order.status.startsWith('Pickup Scheduled:') || !order.pickupDate || !order.pickupTime) {
+                showToast('This order does not have a client-selected pickup slot to confirm.', 'error');
+                return;
+            }
+            if (order.pickupConfirmed) {
+                showToast(`Pickup for ${joCode} is already confirmed.`, 'info');
+                return;
+            }
+
+            const previousState = {
+                pickupConfirmed: order.pickupConfirmed,
+                pickupConfirmedAt: order.pickupConfirmedAt,
+                updatedAt: order.updatedAt
+            };
+            order.pickupConfirmed = true;
+            order.pickupConfirmedAt = new Date().toISOString();
+            order.updatedAt = order.pickupConfirmedAt;
+            if (!saveOrders()) {
+                if (previousState.pickupConfirmed === undefined) delete order.pickupConfirmed;
+                else order.pickupConfirmed = previousState.pickupConfirmed;
+                if (previousState.pickupConfirmedAt === undefined) delete order.pickupConfirmedAt;
+                else order.pickupConfirmedAt = previousState.pickupConfirmedAt;
+                if (previousState.updatedAt === undefined) delete order.updatedAt;
+                else order.updatedAt = previousState.updatedAt;
+                refreshAdminData();
+                return;
+            }
+
+            refreshAdminData();
+            renderClientDashboard();
+            showToast(`Pickup for ${joCode} confirmed for ${formatAppointment(order.pickupDate, order.pickupTime)}.`, 'success');
+        }
+
         function advanceOrderWorkflow(joCode, action) {
             const order = ordersData.find(o => o.joCode === joCode);
             if (!order) {
@@ -7449,6 +7514,9 @@
                 order.status = STATUS_READY_FOR_PICKUP;
                 order.updatedAt = new Date().toISOString();
                 showToast(`${joCode} is finished. The client has been notified to schedule pickup.`, 'success');
+            } else if (action === 'complete' && order.status.startsWith('Pickup Scheduled:') && !order.pickupConfirmed) {
+                showToast('Confirm the pickup schedule before marking the order as collected.', 'error');
+                return;
             } else if (action === 'complete' && order.status.startsWith('Pickup Scheduled:')) {
                 if (!order.pickupDate || order.pickupDate > getLocalDateString(new Date())) {
                     showToast('Pickup can only be completed on or after its scheduled date.', 'error');
@@ -7486,7 +7554,15 @@
             document.getElementById('details-payment-plan').innerText = order.paymentPlan ? (order.paymentPlan === 'full-payment' ? 'Full Payment' : '50% Downpayment') : '-';
             document.getElementById('details-deposit').innerText = `Downpayment: ₱${(order.downpayment || 0).toLocaleString()} · Balance: ₱${(order.balanceDue || 0).toLocaleString()}`;
             document.getElementById('details-status').innerText = order.status || '-';
-            document.getElementById('details-status-badge').innerText = order.status ? order.status.split(' ')[0] : 'UNKNOWN';
+            const hasScheduledPickup = Boolean(order.pickupDate && order.pickupTime && order.status.startsWith('Pickup Scheduled:'));
+            document.getElementById('details-status-badge').innerText = order.status === STATUS_COMPLETED
+                ? 'COMPLETED'
+                : hasScheduledPickup
+                    ? (order.pickupConfirmed ? 'PICKUP CONFIRMED' : 'PICKUP SCHEDULED')
+                    : order.status ? order.status.split(' ')[0] : 'UNKNOWN';
+            document.getElementById('details-pickup-confirmation').innerText = hasScheduledPickup
+                ? `${order.pickupConfirmed ? 'Pickup Confirmed' : 'Awaiting shop confirmation'} · ${formatAppointment(order.pickupDate, order.pickupTime)}${order.pickupConfirmedAt ? ` · Confirmed ${new Date(order.pickupConfirmedAt).toLocaleString()}` : ''}`
+                : 'Awaiting client pickup schedule';
             document.getElementById('details-fabric').innerText = order.fabricChoice || '-';
             document.getElementById('details-collar').innerText = order.collarStyle || '-';
             document.getElementById('details-print').innerText = order.printMethod || '-';
@@ -7568,7 +7644,7 @@
                 .filter(order => order.pickupDate && order.pickupTime && (order.status.startsWith('Pickup Scheduled:') || order.status === STATUS_COMPLETED))
                 .sort((a, b) => `${a.pickupDate} ${a.pickupTime}`.localeCompare(`${b.pickupDate} ${b.pickupTime}`));
             if (!scheduledOrders.length) {
-                container.innerHTML = '<div class="rounded-2xl bg-slate-50 border border-slate-200 p-6 text-center text-sm text-slate-500">No pickup appointments are confirmed yet.</div>';
+                container.innerHTML = '<div class="rounded-2xl bg-slate-50 border border-slate-200 p-6 text-center text-sm text-slate-500">No client pickup schedules have been selected yet.</div>';
                 return;
             }
             const scheduleByDate = scheduledOrders.reduce((groups, order) => {
@@ -7585,7 +7661,7 @@
                         ${dayOrders.map(order => `<div class="px-4 py-3 grid grid-cols-1 sm:grid-cols-4 gap-2 text-xs">
                             <div class="font-bold text-brand-blue">${order.joCode} · ${order.pickupTime}</div>
                             <div class="font-semibold text-slate-800">${order.clientName}</div>
-                            <div>${order.serviceName}</div>
+                            <div>${order.serviceName}<span class="ml-2 inline-flex rounded-full px-2 py-1 text-[10px] font-bold ${order.status === STATUS_COMPLETED || order.pickupConfirmed ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${order.status === STATUS_COMPLETED ? 'Pickup Completed' : order.pickupConfirmed ? 'Pickup Confirmed' : 'Awaiting Shop Confirmation'}</span>${order.pickupConfirmedAt ? `<span class="mt-1 block text-[10px] text-slate-500">Confirmed ${new Date(order.pickupConfirmedAt).toLocaleString()}</span>` : ''}</div>
                             <div class="font-bold text-amber-700">Balance due: ₱${(order.balanceDue ?? (order.totalPrice - order.downpayment)).toLocaleString()}</div>
                         </div>`).join('')}
                     </div>
@@ -7603,17 +7679,21 @@
             }
             const clientOrders = ordersData.filter(order => order.clientUsername === currentUser.username);
             const readyOrders = clientOrders.filter(order => order.status === STATUS_READY_FOR_PICKUP || order.status.startsWith('Pickup Scheduled:'));
-            notifications.innerHTML = readyOrders.map(order => `
-                <div class="rounded-2xl border border-green-200 bg-green-50 p-4 text-sm text-green-900">
-                    <div class="font-bold"><i class="fa-solid fa-bell mr-2"></i>${order.status.startsWith('Pickup Scheduled:') ? `${order.joCode} pickup schedule confirmed.` : `${order.joCode} is finished and ready for pickup.`}</div>
-                    <p class="text-xs mt-1">${order.status.startsWith('Pickup Scheduled:') ? formatAppointment(order.pickupDate, order.pickupTime) : 'Select an appointment date and time in your 14-day pickup window.'}</p>
+            notifications.innerHTML = readyOrders.map(order => {
+                const hasScheduledPickup = Boolean(order.pickupDate && order.pickupTime && order.status.startsWith('Pickup Scheduled:'));
+                return `
+                <div class="rounded-2xl border ${hasScheduledPickup && !order.pickupConfirmed ? 'border-amber-200 bg-amber-50 text-amber-950' : 'border-green-200 bg-green-50 text-green-900'} p-4 text-sm">
+                    <div class="font-bold"><i class="fa-solid fa-bell mr-2"></i>${hasScheduledPickup ? `${escapeHtml(order.joCode)} pickup ${order.pickupConfirmed ? 'confirmed.' : 'scheduled and awaiting shop confirmation.'}` : `${escapeHtml(order.joCode)} is finished and ready for pickup.`}</div>
+                    <p class="text-xs mt-1">${hasScheduledPickup ? escapeHtml(formatAppointment(order.pickupDate, order.pickupTime)) : 'Select an appointment date and time in your 14-day pickup window.'}</p>
                 </div>
-            `).join('');
+            `;
+            }).join('');
             if (!clientOrders.length) {
                 list.innerHTML = '<div class="bg-white rounded-2xl border border-slate-200 p-8 text-center"><p class="text-sm text-slate-600 mb-4">No job orders yet.</p><button onclick="switchView(\'order\')" class="bg-brand-blue text-white px-4 py-2 rounded-xl text-xs font-bold">Create a Bulk Order</button></div>';
                 return;
             }
             list.innerHTML = clientOrders.map(order => {
+                const hasScheduledPickup = Boolean(order.pickupDate && order.pickupTime && order.status.startsWith('Pickup Scheduled:'));
                 const completedSteps = order.status === STATUS_PENDING_DEPOSIT ? 2
                     : order.status === STATUS_IN_PRODUCTION ? 3
                     : order.status === STATUS_COMPLETED ? 5 : 4;
@@ -7631,7 +7711,7 @@
                         </div>
                         <div class="mt-6">
                             <div class="mb-3 flex items-center justify-between gap-3">
-                                <span class="pending-status-badge rounded-full px-3 py-1 text-[10px] font-black uppercase tracking-wider">${order.status === STATUS_PENDING_DEPOSIT ? 'Pending' : order.status}</span>
+                                <span class="pending-status-badge rounded-full px-3 py-1 text-[10px] font-black uppercase tracking-wider">${hasScheduledPickup ? (order.pickupConfirmed ? 'Pickup Confirmed' : 'Awaiting Shop Confirmation') : order.status === STATUS_PENDING_DEPOSIT ? 'Pending' : order.status}</span>
                                 <span class="text-[10px] font-bold text-slate-400">${Math.round(progressPercent)}% complete</span>
                             </div>
                             <div class="order-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(progressPercent)}" aria-label="Order progress">
@@ -7646,7 +7726,7 @@
                             </div>
                         </div>
                         ${confirmation}
-                        ${order.status.startsWith('Pickup Scheduled:') ? `<div class="mt-4 rounded-xl bg-green-50 border border-green-200 p-3 text-xs font-semibold text-green-900">Pickup scheduled: ${formatAppointment(order.pickupDate, order.pickupTime)}. You may reschedule while your pickup window is open.</div>` : ''}
+                        ${hasScheduledPickup ? `<div class="mt-4 rounded-xl ${order.pickupConfirmed ? 'bg-green-50 border-green-200 text-green-900' : 'bg-amber-50 border-amber-200 text-amber-950'} border p-3 text-xs font-semibold">${order.pickupConfirmed ? 'Pickup confirmed' : 'Pickup scheduled — awaiting shop confirmation'}: ${escapeHtml(formatAppointment(order.pickupDate, order.pickupTime))}. You may reschedule while your pickup window is open; a changed slot needs confirmation again.</div>` : ''}
                         <div class="mt-5 flex flex-wrap gap-2">
                             ${canSchedule ? `<button onclick="openAppointmentModal('${order.joCode}')" class="bg-brand-blue hover:bg-brand-darkblue text-white px-4 py-2.5 rounded-xl text-xs font-bold">${order.pickupDate ? 'Reschedule Pickup' : 'Select Appointment Date'}</button>` : ''}
                             <button onclick="openPrintableJobOrder('${order.joCode}')" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-4 py-2.5 rounded-xl text-xs font-semibold">View Job Order</button>
@@ -7760,15 +7840,33 @@
                 renderAppointmentDates(firstDate, latestDate);
                 return;
             }
+            const scheduleChanged = order.pickupDate !== appointmentSelectedDate || order.pickupTime !== time;
+            const previousSchedule = {
+                pickupDate: order.pickupDate,
+                pickupTime: order.pickupTime,
+                status: order.status,
+                pickupScheduledAt: order.pickupScheduledAt,
+                pickupConfirmed: order.pickupConfirmed,
+                pickupConfirmedAt: order.pickupConfirmedAt,
+                updatedAt: order.updatedAt
+            };
             order.pickupDate = appointmentSelectedDate;
             order.pickupTime = time;
             order.status = `Pickup Scheduled: ${formatDate(appointmentSelectedDate)} @ ${time}`;
             order.pickupScheduledAt = new Date().toISOString();
-            saveOrders();
+            if (scheduleChanged || !order.pickupConfirmed) {
+                order.pickupConfirmed = false;
+                order.pickupConfirmedAt = null;
+            }
+            order.updatedAt = new Date().toISOString();
+            if (!saveOrders()) {
+                Object.assign(order, previousSchedule);
+                return;
+            }
             closeAppointmentModal();
             refreshAdminData();
             renderClientDashboard();
-            showToast(`Pickup for ${order.joCode} scheduled. The admin calendar has been updated.`, 'success');
+            showToast(`Pickup for ${order.joCode} ${scheduleChanged && previousSchedule.pickupConfirmed ? 'rescheduled; shop confirmation is required again' : 'scheduled'}.`, 'success');
         }
 
         function closeAppointmentModal() {
