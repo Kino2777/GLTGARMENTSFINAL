@@ -48,6 +48,63 @@
             color: #1E293B;
         }
 
+        .auth-social-divider {
+            display: flex;
+            align-items: center;
+            gap: .75rem;
+            color: #64748b;
+            font-size: .7rem;
+            font-weight: 700;
+            margin: .25rem 0;
+        }
+        .auth-social-divider::before,
+        .auth-social-divider::after {
+            content: "";
+            height: 1px;
+            flex: 1;
+            background: #e2e8f0;
+        }
+        .auth-social-button {
+            min-height: 44px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: .55rem;
+            border: 1px solid #cbd5e1;
+            border-radius: .75rem;
+            background: #fff;
+            padding: .65rem .75rem;
+            color: #0f2a4a;
+            font-size: .72rem;
+            font-weight: 700;
+            transition: background-color .18s ease, border-color .18s ease, transform .18s ease;
+        }
+        .auth-social-button:hover { background: #f8fafc; border-color: #94a3b8; }
+        .auth-social-button:active { transform: scale(.98); }
+        .auth-social-button:focus-visible,
+        .otp-digit:focus-visible { outline: 2px solid #d4af37; outline-offset: 2px; }
+        .auth-google-icon {
+            font-size: 1rem;
+            font-weight: 800;
+            background: conic-gradient(from -45deg, #4285f4 0 25%, #34a853 25% 48%, #fbbc05 48% 70%, #ea4335 70% 86%, #4285f4 86%);
+            color: transparent;
+            background-clip: text;
+            -webkit-background-clip: text;
+        }
+        .otp-digit {
+            width: clamp(2.4rem, 10vw, 3rem);
+            height: 3.25rem;
+            border: 1px solid #cbd5e1;
+            border-radius: .75rem;
+            background: #f8fafc;
+            text-align: center;
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: #0f2a4a;
+        }
+        .password-rule { color: #64748b; }
+        .password-rule.is-valid { color: #047857; font-weight: 700; }
+
         .style-hero {
             min-height: min(760px, calc(100svh - 5rem));
             isolation: isolate;
@@ -281,9 +338,55 @@
         @media (prefers-reduced-motion: reduce) {
             .about-collage-card, .about-float-card, .tracker-status.is-active .tracker-dot { animation: none !important; }
         }
-        body.user-authenticated #view-home > :not(#home-featured-products):not([aria-label="Customer trust"]):not(footer) { display: none !important; }
-        .authenticated-only { display: none !important; }
-        .authenticated-only.is-unlocked { display: block !important; }
+        .public-promo-card,
+        .best-seller-card { transition: transform .28s ease, box-shadow .28s ease, border-color .28s ease; }
+        .public-promo-card:hover,
+        .best-seller-card:hover { transform: translateY(-6px); box-shadow: 0 18px 38px rgb(11 27 77 / .12); border-color: rgb(59 130 246 / .35); }
+        .promo-filter-btn.is-active { background: var(--glt-navy); color: white; border-color: var(--glt-navy); }
+        .promo-badge { background: linear-gradient(135deg, #facc15, #f59e0b); color: #0b1b4d; }
+        .pending-status-badge { background: #fffbeb; color: #92400e; border: 1px solid #fde68a; }
+        .order-progress-track { position: relative; height: 8px; overflow: hidden; border-radius: 999px; background: #e2e8f0; }
+        .order-progress-fill { height: 100%; border-radius: inherit; background: linear-gradient(90deg, #facc15, #1e40af); transition: width .45s cubic-bezier(.2,.8,.2,1); }
+        .order-progress-step.is-complete { color: #1e40af; font-weight: 800; }
+        .order-progress-step.is-current { color: #92400e; font-weight: 800; }
+        .promo-card { border: 1px solid #e2e8f0; transition: transform .28s ease, box-shadow .28s ease, border-color .28s ease; }
+        .promo-card:hover { transform: translateY(-6px); box-shadow: 0 18px 42px rgb(11 27 77 / .12); }
+        .promo-card[data-theme="family"] { border-top: 5px solid #c6923d; background: linear-gradient(145deg, #fffdf8, #f8f1e4); }
+        .promo-card[data-theme="christmas"] { border-top: 5px solid #b91c1c; background: linear-gradient(145deg, #fffafa, #edf8ef); }
+        .promo-card[data-theme="halloween"] { border-top: 5px solid #7c3aed; background: linear-gradient(145deg, #17152a, #2d1b35); color: #fff; }
+        .promo-card[data-theme="halloween"] .promo-muted { color: #d8c8ef !important; }
+        .promo-card[data-theme="halloween"] .promo-inclusions { background: rgb(255 255 255 / .08); border-color: rgb(255 255 255 / .12); }
+        .promo-filter-pill { transition: background .2s ease, color .2s ease, transform .2s ease; }
+        .promo-filter-pill:hover { transform: translateY(-2px); }
+        .promo-filter-pill.is-active { background: #0b1b4d; color: #fff; border-color: #0b1b4d; }
+        .promo-tier-button.is-active { background: #0b1b4d; color: #fff; border-color: #0b1b4d; }
+        .promo-type-button.is-active { background: #facc15; color: #0b1b4d; border-color: #eab308; }
+        nav button.nav-link-active {
+            color: #1e40af !important;
+            font-weight: 800;
+            border-bottom-color: #facc15 !important;
+        }
+        #mobile-menu button.nav-link-active {
+            border-bottom: 2px solid #facc15;
+        }
+        body:not(.admin-authenticated) #nav-btn-admin,
+        body:not(.admin-authenticated) #mobile-admin-link { display: none !important; }
+        .about-workflow-step {
+            border: 1px solid #dbe3ef;
+            background: #fff;
+            transition: background .25s ease, color .25s ease, border-color .25s ease, transform .25s ease, box-shadow .25s ease;
+        }
+        .about-workflow-step:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgb(15 42 74 / .08); }
+        .about-workflow-step.is-active { background: #0F2A4A; color: #fff; border-color: #D4AF37; box-shadow: 0 12px 28px rgb(15 42 74 / .16); }
+        .about-workflow-step.is-active .workflow-number { color: #D4AF37; }
+        .about-fabric-tab { border: 1px solid #dbe3ef; transition: background .2s ease, color .2s ease, border-color .2s ease; }
+        .about-fabric-tab.is-active { background: #0F2A4A; color: #fff; border-color: #D4AF37; }
+        .about-spec-bar { height: 8px; border-radius: 999px; background: #e8edf5; overflow: hidden; }
+        .about-spec-bar span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #D4AF37, #0F2A4A); transition: width .55s cubic-bezier(.2,.8,.2,1); }
+        .about-faq-answer { grid-template-rows: 0fr; transition: grid-template-rows .32s ease; }
+        .about-faq-answer > div { overflow: hidden; }
+        .about-faq-item.is-open .about-faq-answer { grid-template-rows: 1fr; }
+        .about-faq-icon { transition: transform .25s ease; }
         button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible {
             outline: 3px solid #facc15;
             outline-offset: 3px;
@@ -742,10 +845,12 @@
                 </div>
 
                 <!-- Desktop Nav Links -->
-                <div class="hidden xl:flex shrink-0 items-center gap-4 2xl:gap-7 text-sm font-medium text-slate-600 whitespace-nowrap">
+                <div id="desktop-nav-links" class="hidden xl:flex shrink-0 items-center gap-4 2xl:gap-7 text-sm font-medium text-slate-600 whitespace-nowrap">
                     <button onclick="switchView('home')" id="nav-btn-home" class="whitespace-nowrap shrink-0 hover:text-brand-blue transition-colors py-2 border-b-2 border-transparent">Home</button>
                     <button onclick="switchView('catalog')" id="nav-btn-catalog" class="public-nav-link whitespace-nowrap shrink-0 hover:text-brand-blue transition-colors py-2 border-b-2 border-transparent">Catalog & Pricing</button>
                     <button onclick="switchView('order')" id="nav-btn-order" class="public-nav-link whitespace-nowrap shrink-0 hover:text-brand-blue transition-colors py-2 border-b-2 border-transparent">Bulk Order Portal</button>
+                    <button onclick="switchView('promos')" id="nav-btn-promos" class="whitespace-nowrap shrink-0 hover:text-brand-blue transition-colors py-2 border-b-2 border-transparent">Promos</button>
+                    <button onclick="scrollToPublicSection('best-sellers')" id="nav-btn-best-sellers" class="whitespace-nowrap shrink-0 hover:text-brand-blue transition-colors py-2 border-b-2 border-transparent">Best Sellers</button>
                     <button onclick="switchView('about')" id="nav-btn-about" class="whitespace-nowrap shrink-0 hover:text-brand-blue transition-colors py-2 border-b-2 border-transparent">About</button>
                     <button onclick="switchView('contact')" id="nav-btn-contact" class="whitespace-nowrap shrink-0 hover:text-brand-blue transition-colors py-2 border-b-2 border-transparent">Contact</button>
                     <button onclick="switchView('client')" id="nav-btn-client" class="hidden whitespace-nowrap shrink-0 hover:text-brand-blue transition-colors py-2 border-b-2 border-transparent">My Orders</button>
@@ -755,7 +860,7 @@
                 </div>
 
                 <!-- Auth & Profile Action -->
-                <div class="hidden xl:flex shrink-0 items-center gap-3">
+                <div id="header-actions" class="hidden xl:flex shrink-0 items-center gap-3">
                     <button id="user-badge" type="button" onclick="switchView('profile')" aria-label="Open user profile" class="hidden items-center gap-2 bg-slate-100 border border-slate-200 px-3 py-1.5 rounded-full text-xs font-semibold text-slate-700 hover:bg-blue-50 transition">
                         <span id="nav-avatar-frame" class="w-6 h-6 rounded-full overflow-hidden border-2 border-white flex items-center justify-center bg-white shrink-0">
                             <img id="nav-avatar" alt="" class="hidden w-full h-full object-cover">
@@ -785,6 +890,8 @@
             <button id="mobile-home-link" onclick="switchView('home'); toggleMobileMenu()" class="block w-full text-left py-2 font-medium text-slate-700 hover:text-brand-blue">Home</button>
             <button id="mobile-catalog-link" onclick="switchView('catalog'); toggleMobileMenu()" class="public-nav-link block w-full text-left py-2 font-medium text-slate-700 hover:text-brand-blue">Catalog & Pricing</button>
             <button id="mobile-order-link" onclick="switchView('order'); toggleMobileMenu()" class="public-nav-link block w-full text-left py-2 font-medium text-slate-700 hover:text-brand-blue">Bulk Order Portal</button>
+            <button id="mobile-promos-link" onclick="switchView('promos'); toggleMobileMenu()" class="block w-full text-left py-2 font-medium text-slate-700 hover:text-brand-blue">Promos</button>
+            <button id="mobile-best-sellers-link" onclick="scrollToPublicSection('best-sellers'); toggleMobileMenu()" class="block w-full text-left py-2 font-medium text-slate-700 hover:text-brand-blue">Best Sellers</button>
             <button id="mobile-about-link" onclick="switchView('about'); toggleMobileMenu()" class="block w-full text-left py-2 font-medium text-slate-700 hover:text-brand-blue">About</button>
             <button id="mobile-contact-link" onclick="switchView('contact'); toggleMobileMenu()" class="block w-full text-left py-2 font-medium text-slate-700 hover:text-brand-blue">Contact</button>
             <button id="mobile-profile-link" onclick="switchView('profile'); toggleMobileMenu()" class="hidden block w-full text-left py-2 font-medium text-slate-700 hover:text-brand-blue">My Profile</button>
@@ -1171,8 +1278,34 @@
                 </div>
             </section>
 
+            <!-- Promos -->
+            <section id="promos" class="border-b border-slate-200 bg-white py-16 sm:py-20" aria-labelledby="promos-heading">
+                <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                    <div class="mb-8 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+                        <div>
+                            <span class="text-xs font-extrabold uppercase tracking-[0.18em] text-amber-600">Active offers</span>
+                            <h2 id="promos-heading" class="mt-2 text-3xl font-black tracking-tight text-[#0b1b4d] sm:text-4xl">Promos & Package Deals</h2>
+                            <p class="mt-2 text-sm text-slate-600">Bulk packages and garment discounts available now.</p>
+                        </div>
+                        <div id="promo-filters" class="flex flex-wrap gap-2" aria-label="Filter promotions"></div>
+                    </div>
+                    <div id="public-promos-grid" class="grid gap-5 md:grid-cols-2 lg:grid-cols-3"></div>
+                </div>
+            </section>
+
+            <!-- Best Sellers -->
+            <section id="best-sellers" class="bg-slate-50 py-16 sm:py-20" aria-labelledby="best-sellers-heading">
+                <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                    <div class="mb-8">
+                        <span class="text-xs font-extrabold uppercase tracking-[0.18em] text-brand-blue">Customer favorites</span>
+                        <h2 id="best-sellers-heading" class="mt-2 text-3xl font-black tracking-tight text-[#0b1b4d]">Best Sellers</h2>
+                    </div>
+                    <div id="best-sellers-grid" class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4"></div>
+                </div>
+            </section>
+
             <!-- Featured Categories Grid -->
-            <section class="authenticated-only home-products-section py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" id="home-featured-products" aria-labelledby="home-products-heading">
+            <section class="home-products-section py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" id="home-featured-products" aria-labelledby="home-products-heading">
                 <div class="flex flex-col sm:flex-row sm:justify-between sm:items-end gap-4 mb-8">
                     <div>
                         <h2 class="text-xs font-bold text-brand-blue uppercase tracking-[0.18em] mb-2">Find the right fit</h2>
@@ -1244,7 +1377,7 @@
                 <div class="mx-auto grid max-w-7xl gap-8 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr]">
                     <div>
                         <a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'})" class="inline-flex items-center gap-3 rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#facc15]" aria-label="G.L.T. Garments home">
-                            <span class="flex h-12 w-12 items-center justify-center rounded-full border-2 border-[#facc15] bg-white/10 text-xl text-[#facc15]"><i class="fa-solid fa-shirt" aria-hidden="true"></i></span>
+                            <img src="images/LOGO.png" alt="" class="h-12 w-12 shrink-0 rounded-full border-2 border-[#facc15] object-cover">
                             <span><span class="block text-base font-black tracking-wide">G.L.T. GARMENTS</span><span class="mt-0.5 block text-[10px] font-bold uppercase tracking-[.15em] text-amber-300">Crafting timeless quality</span></span>
                         </a>
                         <p class="mt-4 max-w-sm text-xs leading-5 text-blue-100">Custom polos, printed shirts, jerseys, and PE uniforms made for your team.</p>
@@ -1315,17 +1448,37 @@
         </section>
 
         <!-- ====================================== -->
-        <!-- VIEW 3: CUSTOMER ORDERING PORTAL      -->
+        <!-- VIEW 9: PROMO PACKAGES                 -->
         <!-- ====================================== -->
-        <section id="view-order" class="view-panel hidden py-12 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="mb-8">
-                <div class="flex items-center gap-2 text-brand-blue text-xs font-bold uppercase tracking-widest mb-1">
-                    <i class="fa-solid fa-file-invoice-dollar"></i> Client Bulk Ordering Workspace
-                </div>
-                <h1 class="text-3xl font-extrabold text-slate-900 tracking-tight">Create New Bulk Job Order</h1>
-                <p class="text-slate-600 text-sm">Configure your garment specifications, enter or upload your team roster, and attach your design assets.</p>
+        <section id="view-promos" class="view-panel hidden py-12 sm:py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-8">
+                <span class="text-xs font-extrabold uppercase tracking-[.18em] text-amber-600">Special bundles</span>
+                <h1 class="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900">Promos & Party Packages</h1>
+                <p class="mt-3 text-sm sm:text-base text-slate-600">Choose an occasion, shirt type, and quantity tier to preview your package.</p>
             </div>
+            <div id="promo-view-filters" class="flex justify-start sm:justify-center gap-2 overflow-x-auto pb-3 mb-7" aria-label="Filter promo packages"></div>
+            <div id="promo-view-grid" class="grid gap-6 md:grid-cols-2 lg:grid-cols-3"></div>
+        </section>
 
+        <!-- ====================================== -->
+        <!-- BULK ORDER PORTAL MODAL               -->
+        <!-- ====================================== -->
+        <section id="view-order" role="dialog" aria-modal="true" aria-labelledby="bulk-order-modal-title" aria-hidden="true" onclick="handleOrderModalBackdropClick(event)" onkeydown="handleOrderModalKeydown(event)" class="fixed inset-0 z-[45] hidden items-center justify-center bg-slate-950/50 p-3 backdrop-blur-sm sm:p-5">
+          <div id="bulk-order-modal-card" class="relative flex max-h-[90vh] w-full max-w-5xl flex-col overflow-hidden rounded-3xl border-2 border-[#0F2A4A] bg-white shadow-2xl">
+            <header class="flex shrink-0 items-center justify-between gap-4 border-b border-slate-200 bg-white px-4 py-4 sm:px-7">
+                <div class="flex min-w-0 items-center gap-3">
+                    <span class="grid h-11 w-11 shrink-0 place-items-center rounded-full border-2 border-[#D4AF37] bg-[#0F2A4A] text-lg text-[#D4AF37]"><i class="fa-solid fa-file-invoice-dollar" aria-hidden="true"></i></span>
+                    <div class="min-w-0">
+                        <p class="whitespace-nowrap text-[8px] font-extrabold uppercase tracking-[.1em] text-[#D4AF37] sm:text-[10px] sm:tracking-[.16em]">Client Bulk Ordering Workspace</p>
+                        <h1 id="bulk-order-modal-title" class="text-base font-extrabold leading-tight tracking-tight text-[#0F2A4A] sm:text-xl">Create New Bulk Job Order</h1>
+                    </div>
+                </div>
+                <button id="bulk-order-modal-close" type="button" onclick="closeOrderModal()" class="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-xl border border-slate-200 px-3 text-xs font-bold text-[#0F2A4A] transition hover:border-[#D4AF37] hover:bg-amber-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#D4AF37]" aria-label="Close bulk order portal and return to page">
+                    <span aria-hidden="true" class="text-lg sm:text-base">×</span><span class="hidden sm:inline">Back to Page</span>
+                </button>
+            </header>
+            <div id="bulk-order-modal-scroll" class="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-5 sm:px-7 sm:py-6">
+                <p class="mb-6 text-sm text-slate-600">Configure your garment specifications, enter or upload your team roster, and attach your design assets.</p>
             <form id="bulk-order-form" onsubmit="handleOrderSubmission(event)" class="space-y-8">
                 
                 <!-- Step 1: Select Service & Quantity -->
@@ -1551,6 +1704,8 @@
                     </div>
                 </div>
             </form>
+            </div>
+          </div>
         </section>
 
         <!-- ====================================== -->
@@ -1709,6 +1864,7 @@
                     <button type="button" class="admin-section-link" data-admin-section="orders" onclick="switchAdminTab('orders')"><i class="fa-solid fa-boxes-stacked"></i><span>Orders & Production</span></button>
                     <button type="button" class="admin-section-link" data-admin-section="pickups" onclick="switchAdminTab('pickups')"><i class="fa-solid fa-calendar-check"></i><span>Pickup Appointments</span></button>
                     <button type="button" class="admin-section-link" data-admin-section="products" onclick="switchAdminTab('products')"><i class="fa-solid fa-shirt"></i><span>Products & Pricing</span></button>
+                    <button type="button" class="admin-section-link" data-admin-section="promos" onclick="switchAdminTab('promos')"><i class="fa-solid fa-tags"></i><span>Promos</span></button>
                     <button type="button" class="admin-section-link" data-admin-section="customers" onclick="switchAdminTab('customers')"><i class="fa-solid fa-users"></i><span>Customers</span></button>
                     <button type="button" class="admin-section-link" data-admin-section="reports" onclick="switchAdminTab('reports')"><i class="fa-solid fa-file-chart-column"></i><span>Reports</span></button>
                     <button type="button" class="admin-section-link" data-admin-section="settings" onclick="switchAdminTab('settings')"><i class="fa-solid fa-gear"></i><span>Settings</span></button>
@@ -1831,6 +1987,14 @@
                 </div>
             </div>
 
+            <div id="admin-promos-panel" class="admin-content-panel admin-surface hidden rounded-3xl border border-slate-200 p-5 sm:p-8">
+                <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+                    <div><h2 class="text-xl font-extrabold text-slate-900">Promo Management</h2><p class="mt-1 text-xs text-slate-500">Add, edit, or temporarily deactivate public promo packages.</p></div>
+                    <button type="button" onclick="openPromoEditor()" class="min-h-11 rounded-xl bg-[#0b1b4d] px-4 py-2 text-xs font-extrabold text-white"><i class="fa-solid fa-plus mr-1"></i>Add Promo</button>
+                </div>
+                <div id="admin-promos-list" class="mt-5 grid gap-3"></div>
+            </div>
+
             <div id="admin-customers-panel" class="admin-content-panel admin-surface hidden rounded-3xl border border-slate-200 p-5 sm:p-8">
                 <h2 class="text-xl font-extrabold text-slate-900">Customers</h2><p class="mt-1 text-xs text-slate-500">Customer summaries are derived from locally saved job orders.</p>
                 <div id="admin-customers-list" class="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3"></div>
@@ -1926,33 +2090,84 @@
                 </div>
             </div>
 
-            <div class="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 sm:py-20 lg:grid-cols-[1fr_1fr] lg:gap-16 lg:px-8">
-                <div>
-                    <p class="text-xs font-bold uppercase tracking-[0.18em] text-brand-blue">Our mission</p>
-                    <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-slate-900">Help every group feel like a team.</h2>
-                    <p class="mt-5 text-sm leading-7 text-slate-600">We bring your group’s identity to life with custom garments made for the people who wear them. From choosing a product to placing a bulk order, we aim to make the process clear and personal.</p>
-                    <button onclick="switchView('catalog')" class="mt-7 inline-flex items-center gap-2 rounded-lg bg-brand-blue px-5 py-3 text-sm font-bold text-white transition hover:bg-brand-darkblue">
-                        Explore our catalog <i class="fa-solid fa-arrow-right"></i>
-                    </button>
+            <section class="border-b border-slate-200 bg-slate-50 px-4 py-14 sm:px-6 sm:py-20 lg:px-8" aria-labelledby="craft-heading">
+                <div class="mx-auto max-w-7xl">
+                    <header class="max-w-2xl">
+                        <p class="text-xs font-extrabold uppercase tracking-[0.18em] text-amber-700">Our production process</p>
+                        <h2 id="craft-heading" class="mt-3 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">How We Craft Your Order</h2>
+                        <p class="mt-3 text-sm leading-6 text-slate-600">Four coordinated stages turn your approved design into a reliable, individual bulk order.</p>
+                    </header>
+                    <div class="relative mt-8">
+                        <div class="absolute left-6 right-6 top-6 hidden h-0.5 bg-slate-200 md:block"></div>
+                        <div id="about-workflow-steps" class="relative grid gap-3 md:grid-cols-4" role="tablist" aria-label="Production workflow stages">
+                            <button type="button" class="about-workflow-step is-active rounded-2xl p-5 text-left" role="tab" aria-selected="true" data-workflow="0" onclick="selectAboutWorkflow(0)">
+                                <span class="workflow-number text-xs font-black text-amber-700">01</span><span class="mt-3 block font-extrabold">Design & Consultation</span>
+                            </button>
+                            <button type="button" class="about-workflow-step rounded-2xl p-5 text-left" role="tab" aria-selected="false" data-workflow="1" onclick="selectAboutWorkflow(1)">
+                                <span class="workflow-number text-xs font-black text-amber-700">02</span><span class="mt-3 block font-extrabold">Sublimation / Embroidery</span>
+                            </button>
+                            <button type="button" class="about-workflow-step rounded-2xl p-5 text-left" role="tab" aria-selected="false" data-workflow="2" onclick="selectAboutWorkflow(2)">
+                                <span class="workflow-number text-xs font-black text-amber-700">03</span><span class="mt-3 block font-extrabold">Precision Tailoring & Sewing</span>
+                            </button>
+                            <button type="button" class="about-workflow-step rounded-2xl p-5 text-left" role="tab" aria-selected="false" data-workflow="3" onclick="selectAboutWorkflow(3)">
+                                <span class="workflow-number text-xs font-black text-amber-700">04</span><span class="mt-3 block font-extrabold">Quality Control & Pickup</span>
+                            </button>
+                        </div>
+                    </div>
+                    <article id="about-workflow-preview" class="mt-5 grid overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm md:grid-cols-[1fr_1.25fr]" aria-live="polite"></article>
                 </div>
-                <div class="grid gap-4 sm:grid-cols-2">
-                    <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-                        <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-100 text-brand-blue"><i class="fa-solid fa-people-group"></i></span>
-                        <h3 class="mt-4 font-bold text-slate-900">Made for your group</h3>
-                        <p class="mt-2 text-sm leading-relaxed text-slate-600">Apparel options for sports teams, schools, companies, and organizations.</p>
+            </section>
+
+            <section id="about-milestones" class="bg-[#0F2A4A] px-4 py-12 text-white sm:px-6 lg:px-8" aria-label="G.L.T. Garments workshop milestones">
+                <div class="mx-auto grid max-w-7xl grid-cols-2 gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 lg:grid-cols-4">
+                    <div class="bg-[#0F2A4A] p-5 text-center sm:p-7"><strong class="block text-3xl text-[#D4AF37] sm:text-4xl"><span data-about-counter="10000">0</span>+</strong><span class="mt-2 block text-xs font-bold text-slate-200">Custom Garments Crafted</span></div>
+                    <div class="bg-[#0F2A4A] p-5 text-center sm:p-7"><strong class="block text-3xl text-[#D4AF37] sm:text-4xl"><span data-about-counter="150">0</span>+</strong><span class="mt-2 block text-xs font-bold text-slate-200">Teams, Schools & Companies Served</span></div>
+                    <div class="bg-[#0F2A4A] p-5 text-center sm:p-7"><strong class="block text-3xl text-[#D4AF37] sm:text-4xl"><span data-about-counter="100">0</span>%</strong><span class="mt-2 block text-xs font-bold text-slate-200">Bulk Quality Guarantee</span></div>
+                    <div class="bg-[#0F2A4A] p-5 text-center sm:p-7"><strong class="block text-3xl text-[#D4AF37] sm:text-4xl"><span data-about-counter="14">0</span>-Piece</strong><span class="mt-2 block text-xs font-bold text-slate-200">Low Bulk Minimum</span></div>
+                </div>
+            </section>
+
+            <section class="bg-white px-4 py-14 sm:px-6 sm:py-20 lg:px-8" aria-labelledby="fabric-heading">
+                <div class="mx-auto max-w-7xl">
+                    <header class="max-w-2xl">
+                        <p class="text-xs font-extrabold uppercase tracking-[0.18em] text-amber-700">Materials & decoration</p>
+                        <h2 id="fabric-heading" class="mt-3 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">Fabric & Printing Explorer</h2>
+                    </header>
+                    <div id="about-fabric-tabs" class="mt-7 flex gap-2 overflow-x-auto pb-2" role="tablist" aria-label="Fabric and printing techniques">
+                        <button type="button" class="about-fabric-tab is-active min-h-11 whitespace-nowrap rounded-full px-5 text-xs font-extrabold" role="tab" aria-selected="true" data-fabric="dri" onclick="selectAboutFabric('dri')">Dri-Fit & Sublimation</button>
+                        <button type="button" class="about-fabric-tab min-h-11 whitespace-nowrap rounded-full px-5 text-xs font-extrabold" role="tab" aria-selected="false" data-fabric="pique" onclick="selectAboutFabric('pique')">Honeycomb / Pique Cotton</button>
+                        <button type="button" class="about-fabric-tab min-h-11 whitespace-nowrap rounded-full px-5 text-xs font-extrabold" role="tab" aria-selected="false" data-fabric="print" onclick="selectAboutFabric('print')">Embroidery vs. DTF</button>
                     </div>
-                    <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-                        <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-amber-100 text-amber-700"><i class="fa-solid fa-shirt"></i></span>
-                        <h3 class="mt-4 font-bold text-slate-900">Custom apparel</h3>
-                        <p class="mt-2 text-sm leading-relaxed text-slate-600">Choose from jerseys, uniforms, polos, and shirts to suit your needs.</p>
-                    </div>
-                    <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:col-span-2">
-                        <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700"><i class="fa-solid fa-list-check"></i></span>
-                        <h3 class="mt-4 font-bold text-slate-900">A clear ordering journey</h3>
-                        <p class="mt-2 text-sm leading-relaxed text-slate-600">Review product details, submit a bulk order, and use your account to follow its progress.</p>
+                    <div id="about-fabric-preview" class="mt-5" aria-live="polite"></div>
+                </div>
+            </section>
+
+            <section class="border-t border-slate-200 bg-slate-50 px-4 py-14 sm:px-6 sm:py-20 lg:px-8" aria-labelledby="faq-heading">
+                <div class="mx-auto max-w-4xl">
+                    <header class="text-center">
+                        <p class="text-xs font-extrabold uppercase tracking-[0.18em] text-amber-700">Bulk order questions</p>
+                        <h2 id="faq-heading" class="mt-3 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">Frequently Asked Questions</h2>
+                    </header>
+                    <div id="about-faq" class="mt-8 space-y-3">
+                        <article class="about-faq-item overflow-hidden rounded-2xl border border-slate-200 bg-white">
+                            <button type="button" class="flex min-h-16 w-full items-center justify-between gap-4 px-5 text-left text-sm font-extrabold text-slate-900" aria-expanded="false" onclick="toggleAboutFaq(this)">What are the minimum order quantities?<span class="about-faq-icon grid h-8 w-8 shrink-0 place-items-center rounded-full bg-amber-100 text-[#0F2A4A]">+</span></button>
+                            <div class="about-faq-answer grid"><div><p class="px-5 pb-5 text-sm leading-6 text-slate-600">Sports jerseys and sublimation tees typically start at 14 pieces or sets. Company polos, company tees, and PE uniform sets commonly have a 30-piece minimum, subject to the selected fabric and product configuration.</p></div></div>
+                        </article>
+                        <article class="about-faq-item overflow-hidden rounded-2xl border border-slate-200 bg-white">
+                            <button type="button" class="flex min-h-16 w-full items-center justify-between gap-4 px-5 text-left text-sm font-extrabold text-slate-900" aria-expanded="false" onclick="toggleAboutFaq(this)">How does the 50% downpayment work?<span class="about-faq-icon grid h-8 w-8 shrink-0 place-items-center rounded-full bg-amber-100 text-[#0F2A4A]">+</span></button>
+                            <div class="about-faq-answer grid"><div><p class="px-5 pb-5 text-sm leading-6 text-slate-600">Submit your order online, then visit the shop for face-to-face payment verification. We require 50% downpayment to begin production; the remaining balance is paid when the finished job order is ready for pickup.</p></div></div>
+                        </article>
+                        <article class="about-faq-item overflow-hidden rounded-2xl border border-slate-200 bg-white">
+                            <button type="button" class="flex min-h-16 w-full items-center justify-between gap-4 px-5 text-left text-sm font-extrabold text-slate-900" aria-expanded="false" onclick="toggleAboutFaq(this)">How long does production take?<span class="about-faq-icon grid h-8 w-8 shrink-0 place-items-center rounded-full bg-amber-100 text-[#0F2A4A]">+</span></button>
+                            <div class="about-faq-answer grid"><div><p class="px-5 pb-5 text-sm leading-6 text-slate-600">Typical lead time is 5–14 working days after mockup approval and deposit verification. Pickup scheduling is confirmed when the order is finished and is available within the published shop window.</p></div></div>
+                        </article>
+                        <article class="about-faq-item overflow-hidden rounded-2xl border border-slate-200 bg-white">
+                            <button type="button" class="flex min-h-16 w-full items-center justify-between gap-4 px-5 text-left text-sm font-extrabold text-slate-900" aria-expanded="false" onclick="toggleAboutFaq(this)">Which logo file formats are accepted?<span class="about-faq-icon grid h-8 w-8 shrink-0 place-items-center rounded-full bg-amber-100 text-[#0F2A4A]">+</span></button>
+                            <div class="about-faq-answer grid"><div><p class="px-5 pb-5 text-sm leading-6 text-slate-600">We accept .AI, .PSD, .PNG, and .PDF artwork. For the cleanest production result, vector or high-resolution files are preferred, especially for embroidery and large-format printing.</p></div></div>
+                        </article>
                     </div>
                 </div>
-            </div>
+            </section>
 
             <div class="border-t border-slate-200 bg-white">
                 <div class="mx-auto flex max-w-7xl flex-col items-start justify-between gap-5 px-4 py-10 sm:flex-row sm:items-center sm:px-6 lg:px-8">
@@ -2135,13 +2350,7 @@
                 </button>
 
                 <div class="text-center mb-7 pt-8">
-                    <div class="w-20 h-20 rounded-full bg-[#0F2A4A] border-4 border-[#D4AF37] flex items-center justify-center mx-auto mb-3 shadow-lg">
-                        <svg class="w-11 h-11 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="G.L.T. Garments sewing machine emblem">
-                            <path d="M4 19h16M6 19v-5h11l3 5M7 14V8h7l3 3M14 8V5h4M11 11v3M5 7h3M8 5v4"/>
-                            <circle cx="8" cy="17" r="1"/>
-                            <path d="M18 5h2v2h-2z"/>
-                        </svg>
-                    </div>
+                    <img src="images/LOGO.png" alt="G.L.T. Garments embroidered logo" class="mx-auto mb-3 h-20 w-20 rounded-full border-4 border-[#D4AF37] object-cover shadow-lg">
                     <h1 id="auth-modal-title" class="text-2xl font-extrabold tracking-tight text-[#0F2A4A]">G.L.T. GARMENTS</h1>
                     <p class="text-xs font-extrabold tracking-[0.2em] text-[#D4AF37] mt-1">CRAFTING TIMELESS QUALITY.</p>
                     <p class="text-sm text-slate-500 mt-3">Sign in to manage orders or create a client account.</p>
@@ -2153,6 +2362,11 @@
                 </div>
 
                 <form id="login-form" onsubmit="handleLogin(event)" class="space-y-4">
+                    <div class="flex items-center justify-between gap-3">
+                        <p id="login-method-label" class="text-sm font-bold text-[#0F2A4A]">Sign in with your account</p>
+                        <button id="login-method-toggle" type="button" onclick="toggleOtpMode('login')" class="min-h-11 rounded-lg px-3 text-xs font-bold text-[#0F2A4A] underline decoration-[#D4AF37] underline-offset-4 hover:text-[#163b66]">Use phone or email</button>
+                    </div>
+                    <div id="login-password-fields" class="space-y-4">
                     <div>
                         <label for="login-username" class="block text-xs font-bold text-slate-700 mb-1.5">Username or Email</label>
                         <input type="text" id="login-username" autocomplete="username" required placeholder="Enter your username or email" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-[#0F2A4A] focus:ring-2 focus:ring-blue-100">
@@ -2169,9 +2383,41 @@
                         <button type="button" onclick="handleForgotPassword()" class="font-semibold text-[#0F2A4A] hover:text-[#D4AF37]">Forgot Password?</button>
                     </div>
                     <button type="submit" class="w-full rounded-xl bg-[#0F2A4A] hover:bg-[#163b66] text-white font-bold py-3.5 text-sm shadow-lg transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4AF37]">Sign In to Portal</button>
+                    </div>
+                    <div id="login-otp-fields" class="hidden space-y-4">
+                        <div>
+                            <label for="login-otp-contact" class="block text-xs font-bold text-slate-700 mb-1.5">Phone number or email address</label>
+                            <input id="login-otp-contact" type="text" autocomplete="email tel" placeholder="09XXXXXXXXX or you@example.com" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-3 text-sm focus:border-[#0F2A4A] focus:outline-none focus:ring-2 focus:ring-blue-100">
+                        </div>
+                        <button id="login-otp-send" type="button" onclick="sendOtpCode('login')" class="w-full rounded-xl border border-[#0F2A4A] py-3 text-sm font-bold text-[#0F2A4A] hover:bg-blue-50">Send verification code</button>
+                        <div id="login-otp-step" class="hidden space-y-3">
+                            <div id="login-otp-demo" class="rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-950" role="status"></div>
+                            <label class="block text-xs font-bold text-slate-700">Enter the 6-digit code</label>
+                            <div class="flex justify-center gap-2" data-otp-inputs="login">
+                                <input aria-label="OTP digit 1" inputmode="numeric" maxlength="1" autocomplete="one-time-code" class="otp-digit">
+                                <input aria-label="OTP digit 2" inputmode="numeric" maxlength="1" class="otp-digit">
+                                <input aria-label="OTP digit 3" inputmode="numeric" maxlength="1" class="otp-digit">
+                                <input aria-label="OTP digit 4" inputmode="numeric" maxlength="1" class="otp-digit">
+                                <input aria-label="OTP digit 5" inputmode="numeric" maxlength="1" class="otp-digit">
+                                <input aria-label="OTP digit 6" inputmode="numeric" maxlength="1" class="otp-digit">
+                            </div>
+                            <div class="flex items-center justify-between gap-3 text-xs">
+                                <span id="login-otp-timer" class="text-slate-500" aria-live="polite"></span>
+                                <button id="login-otp-resend" type="button" onclick="sendOtpCode('login', true)" disabled class="min-h-11 font-bold text-[#0F2A4A] disabled:text-slate-400">Resend code</button>
+                            </div>
+                            <button type="submit" class="w-full rounded-xl bg-[#0F2A4A] py-3.5 text-sm font-bold text-white shadow-lg transition hover:bg-[#163b66]">Verify &amp; Sign In</button>
+                        </div>
+                    </div>
+                    <div class="auth-social-divider"><span>or continue with</span></div>
+                    <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                        <button type="button" onclick="handleSocialSignIn('google')" class="auth-social-button"><span class="auth-google-icon" aria-hidden="true">G</span>Continue with Google</button>
+                        <button type="button" onclick="handleSocialSignIn('facebook')" class="auth-social-button"><i class="fa-brands fa-facebook-f text-[#1877F2]" aria-hidden="true"></i>Continue with Facebook</button>
+                    </div>
+                    <p class="text-center text-[10px] leading-4 text-slate-500">Google uses demo sign-in; Facebook uses the SDK when its App ID is configured.</p>
                 </form>
 
                 <form id="signup-form" onsubmit="handleSignup(event)" class="space-y-3 hidden">
+                    <div id="signup-password-fields">
                     <div>
                         <label for="signup-fullname" class="block text-xs font-bold text-slate-700 mb-1">Full Name</label>
                         <input type="text" id="signup-fullname" autocomplete="name" required placeholder="Your full name" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-[#0F2A4A]">
@@ -2197,14 +2443,69 @@
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div>
                             <label for="signup-password" class="block text-xs font-bold text-slate-700 mb-1">Password</label>
-                            <input type="password" id="signup-password" autocomplete="new-password" required placeholder="Create a password" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-[#0F2A4A]">
+                            <input type="password" id="signup-password" autocomplete="new-password" required placeholder="Create a password" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-[#0F2A4A]" aria-describedby="signup-password-rules signup-password-strength">
                         </div>
                         <div>
                             <label for="signup-password-confirm" class="block text-xs font-bold text-slate-700 mb-1">Confirm Password</label>
                             <input type="password" id="signup-password-confirm" autocomplete="new-password" required placeholder="Repeat password" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-[#0F2A4A]">
                         </div>
                     </div>
+                    <div id="signup-password-rules" class="grid grid-cols-2 gap-x-3 gap-y-1 rounded-xl bg-slate-50 p-3 text-[11px]" aria-live="polite">
+                        <span data-password-rule="length" class="password-rule">○ 8+ characters</span>
+                        <span data-password-rule="upper" class="password-rule">○ Uppercase letter</span>
+                        <span data-password-rule="lower" class="password-rule">○ Lowercase letter</span>
+                        <span data-password-rule="number" class="password-rule">○ Number</span>
+                        <span data-password-rule="special" class="password-rule">○ Special character</span>
+                        <span data-password-rule="match" class="password-rule">○ Passwords match</span>
+                        <div class="col-span-2 mt-1 flex items-center gap-2">
+                            <div class="h-1.5 flex-1 overflow-hidden rounded-full bg-slate-200"><div id="signup-password-strength-bar" class="h-full w-0 rounded-full bg-red-500 transition-all duration-200"></div></div>
+                            <span id="signup-password-strength" class="min-w-16 text-right text-[10px] font-bold text-slate-500">Strength</span>
+                        </div>
+                    </div>
                     <button type="submit" class="w-full rounded-xl bg-[#0F2A4A] hover:bg-[#163b66] text-white font-bold py-3.5 text-sm shadow-lg transition mt-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4AF37]">Create Account &amp; Continue</button>
+                    </div>
+                    <div class="flex items-center justify-between gap-3">
+                        <p id="signup-method-label" class="text-xs font-bold text-[#0F2A4A]">Create account with a password</p>
+                        <button id="signup-method-toggle" type="button" onclick="toggleOtpMode('signup')" class="min-h-11 rounded-lg px-3 text-xs font-bold text-[#0F2A4A] underline decoration-[#D4AF37] underline-offset-4 hover:text-[#163b66]">Use phone or email</button>
+                    </div>
+                    <div id="signup-otp-fields" class="hidden space-y-3">
+                        <div>
+                            <label for="signup-otp-name" class="block text-xs font-bold text-slate-700 mb-1">Full Name</label>
+                            <input id="signup-otp-name" type="text" autocomplete="name" placeholder="Your full name" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-2.5 text-sm focus:border-[#0F2A4A]">
+                        </div>
+                        <div>
+                            <label for="signup-otp-team" class="block text-xs font-bold text-slate-700 mb-1">Team / Company Name (optional)</label>
+                            <input id="signup-otp-team" type="text" autocomplete="organization" placeholder="Team, school, or company" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-2.5 text-sm focus:border-[#0F2A4A]">
+                        </div>
+                        <div>
+                            <label for="signup-otp-contact" class="block text-xs font-bold text-slate-700 mb-1">Phone number or email address</label>
+                            <input id="signup-otp-contact" type="text" autocomplete="email tel" placeholder="09XXXXXXXXX or you@example.com" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-2.5 text-sm focus:border-[#0F2A4A]">
+                        </div>
+                        <button id="signup-otp-send" type="button" onclick="sendOtpCode('signup')" class="w-full rounded-xl border border-[#0F2A4A] py-3 text-sm font-bold text-[#0F2A4A] hover:bg-blue-50">Send verification code</button>
+                        <div id="signup-otp-step" class="hidden space-y-3">
+                            <div id="signup-otp-demo" class="rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-950" role="status"></div>
+                            <label class="block text-xs font-bold text-slate-700">Enter the 6-digit code</label>
+                            <div class="flex justify-center gap-2" data-otp-inputs="signup">
+                                <input aria-label="OTP digit 1" inputmode="numeric" maxlength="1" autocomplete="one-time-code" class="otp-digit">
+                                <input aria-label="OTP digit 2" inputmode="numeric" maxlength="1" class="otp-digit">
+                                <input aria-label="OTP digit 3" inputmode="numeric" maxlength="1" class="otp-digit">
+                                <input aria-label="OTP digit 4" inputmode="numeric" maxlength="1" class="otp-digit">
+                                <input aria-label="OTP digit 5" inputmode="numeric" maxlength="1" class="otp-digit">
+                                <input aria-label="OTP digit 6" inputmode="numeric" maxlength="1" class="otp-digit">
+                            </div>
+                            <div class="flex items-center justify-between gap-3 text-xs">
+                                <span id="signup-otp-timer" class="text-slate-500" aria-live="polite"></span>
+                                <button id="signup-otp-resend" type="button" onclick="sendOtpCode('signup', true)" disabled class="min-h-11 font-bold text-[#0F2A4A] disabled:text-slate-400">Resend code</button>
+                            </div>
+                            <button type="submit" class="w-full rounded-xl bg-[#0F2A4A] py-3.5 text-sm font-bold text-white shadow-lg transition hover:bg-[#163b66]">Verify &amp; Create Account</button>
+                        </div>
+                    </div>
+                    <div class="auth-social-divider"><span>or continue with</span></div>
+                    <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                        <button type="button" onclick="handleSocialSignIn('google')" class="auth-social-button"><span class="auth-google-icon" aria-hidden="true">G</span>Continue with Google</button>
+                        <button type="button" onclick="handleSocialSignIn('facebook')" class="auth-social-button"><i class="fa-brands fa-facebook-f text-[#1877F2]" aria-hidden="true"></i>Continue with Facebook</button>
+                    </div>
+                    <p class="text-center text-[10px] leading-4 text-slate-500">Google uses demo sign-in; Facebook uses the SDK when its App ID is configured.</p>
                 </form>
             </div>
         </div>
@@ -2582,6 +2883,7 @@
         ];
         const CATALOG_STORAGE_KEY = 'glt-garments-catalog-v1';
         const CATALOG_CATEGORIES_KEY = 'glt-garments-categories-v1';
+        const PROMOS_STORAGE_KEY = 'glt-garments-promos-v1';
         const PRODUCT_CHANGELOG_KEY = 'glt-garments-product-changelog-v1';
         const ADMIN_SETTINGS_KEY = 'glt-garments-admin-settings-v1';
         const ADMIN_THEME_KEY = 'glt-garments-admin-theme-v1';
@@ -2725,6 +3027,9 @@
         };
 
         let currentUser = null; // {username, role, name, team}
+        let orderModalReturnFocus = null;
+        let bulkOrderDirty = false;
+        let bulkOrderDirtyListenersBound = false;
         let homeProductCategory = 'all';
         let homeProductSearch = '';
         let homeProductSort = 'default';
@@ -2786,8 +3091,11 @@
         window.onload = function() {
             loadOrders();
             loadCatalogStore();
+            loadPromos();
             initializeAdminTools();
             renderHomepageCategories();
+            renderPublicPromos();
+            renderBestSellers();
             initializeCategorySlideshow();
             renderCatalogFilters();
             renderCatalogGrid();
@@ -2811,7 +3119,10 @@
                 if (!savedOrders) return;
                 const parsedOrders = JSON.parse(savedOrders);
                 if (!Array.isArray(parsedOrders)) throw new Error('Saved job orders are not a list.');
-                ordersData = parsedOrders;
+                ordersData = parsedOrders.map(order => ({
+                    ...order,
+                    status: order.status || STATUS_PENDING_DEPOSIT
+                }));
             } catch (error) {
                 console.error('Unable to load saved job orders.', error);
                 showToast('Saved orders could not be loaded. Please check this browser’s stored order data.', 'error');
@@ -2829,10 +3140,130 @@
             }
         }
 
+        function syncModalScrollLock() {
+            const modalIds = ['auth-modal', 'view-order', 'order-success-modal'];
+            const hasOpenModal = modalIds.some(id => {
+                const modal = document.getElementById(id);
+                return modal && !modal.classList.contains('hidden');
+            });
+            document.body.classList.toggle('overflow-hidden', hasOpenModal);
+        }
+
+        function markBulkOrderDirty() {
+            bulkOrderDirty = true;
+        }
+
+        function hasUnsavedBulkOrderChanges() {
+            if (bulkOrderDirty) return true;
+            const form = document.getElementById('bulk-order-form');
+            return Boolean(form && (
+                Array.from(form.querySelectorAll('.roster-name, .jersey-num-input')).some(input => input.value.trim() !== '')
+                || Array.from(form.querySelectorAll('input[type="file"]')).some(input => input.files?.length)
+                || (document.getElementById('order-custom-notes')?.value || '').trim()
+            ));
+        }
+
+        function openOrderModal() {
+            const modal = document.getElementById('view-order');
+            if (!modal.classList.contains('hidden')) return;
+            if (!bulkOrderDirtyListenersBound) {
+                const form = document.getElementById('bulk-order-form');
+                form.addEventListener('input', markBulkOrderDirty);
+                form.addEventListener('change', markBulkOrderDirty);
+                bulkOrderDirtyListenersBound = true;
+            }
+            orderModalReturnFocus = document.activeElement;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            modal.setAttribute('aria-hidden', 'false');
+            document.getElementById('bulk-order-modal-scroll').scrollTop = 0;
+            syncModalScrollLock();
+            pauseCategoryAutoplay('order-modal');
+            document.getElementById('bulk-order-modal-close').focus();
+            const navButton = document.getElementById('nav-btn-order');
+            if (navButton) navButton.classList.add('text-brand-blue', 'font-bold', 'nav-link-active');
+            document.getElementById('mobile-order-link')?.classList.add('nav-link-active');
+        }
+
+        function resetBulkOrderForm() {
+            const form = document.getElementById('bulk-order-form');
+            form.reset();
+            populateOrderServiceDropdown();
+            switchRosterMode('table');
+            ['roster-file-name', 'logo-name', 'peg-name'].forEach(id => {
+                const label = document.getElementById(id);
+                if (label) {
+                    label.textContent = '';
+                    label.classList.add('hidden');
+                }
+            });
+            const preview = document.getElementById('peg-preview');
+            if (preview) {
+                preview.src = '';
+                preview.classList.add('hidden');
+            }
+            document.getElementById('assets-preview-container')?.classList.add('hidden');
+            bulkOrderDirty = false;
+            calculateOrderTotal();
+        }
+
+        function closeOrderModal(force = false) {
+            const modal = document.getElementById('view-order');
+            if (modal.classList.contains('hidden')) return true;
+            if (!force && hasUnsavedBulkOrderChanges()
+                && !window.confirm('You have unsaved order details. Close the portal and discard them?')) {
+                return false;
+            }
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            modal.setAttribute('aria-hidden', 'true');
+            resetBulkOrderForm();
+            syncModalScrollLock();
+            resumeCategoryAutoplay('order-modal');
+            const navButton = document.getElementById('nav-btn-order');
+            if (navButton) navButton.classList.remove('text-brand-blue', 'font-bold', 'nav-link-active');
+            document.getElementById('mobile-order-link')?.classList.remove('nav-link-active');
+            if (orderModalReturnFocus?.isConnected) orderModalReturnFocus.focus();
+            orderModalReturnFocus = null;
+            return true;
+        }
+
+        function handleOrderModalBackdropClick(event) {
+            if (event.target === document.getElementById('view-order')) closeOrderModal();
+        }
+
+        function handleOrderModalKeydown(event) {
+            const modal = document.getElementById('view-order');
+            if (modal.classList.contains('hidden')) return;
+            if (event.key === 'Escape') {
+                event.preventDefault();
+                event.stopPropagation();
+                closeOrderModal();
+                return;
+            }
+            if (event.key !== 'Tab') return;
+            const focusable = Array.from(document.querySelectorAll(
+                '#bulk-order-modal-card button:not([disabled]), #bulk-order-modal-card input:not([disabled]), #bulk-order-modal-card select:not([disabled]), #bulk-order-modal-card textarea:not([disabled]), #bulk-order-modal-card a[href]'
+            )).filter(element => element.offsetParent !== null);
+            if (!focusable.length) return;
+            const first = focusable[0];
+            const last = focusable[focusable.length - 1];
+            if (event.shiftKey && document.activeElement === first) {
+                event.preventDefault();
+                last.focus();
+            } else if (!event.shiftKey && document.activeElement === last) {
+                event.preventDefault();
+                first.focus();
+            }
+        }
+
         // --- View Switcher ---
         function switchView(viewId) {
-            if (['catalog', 'order'].includes(viewId) && !currentUser) {
-                openAuthModal();
+            if (currentUser?.role === 'admin' && viewId !== 'admin') {
+                viewId = 'admin';
+            }
+            if (viewId === 'order') {
+                openOrderModal();
                 return;
             }
             if (viewId === 'profile' && !currentUser) {
@@ -2844,11 +3275,23 @@
                 return;
             }
             if (viewId === 'admin' && (!currentUser || currentUser.role !== 'admin')) {
+                showToast('Admin access requires an administrator login.', 'error');
                 if (!currentUser) openAuthModal();
                 return;
             }
             document.querySelectorAll('.view-panel').forEach(panel => panel.classList.add('hidden'));
             document.getElementById(`view-${viewId}`).classList.remove('hidden');
+            const bulkOrderNavButtons = [
+                document.getElementById('nav-btn-order'),
+                document.getElementById('mobile-order-link')
+            ];
+            bulkOrderNavButtons.forEach(button => {
+                if (button) {
+                    const showInUserWorkspace = ['order', 'client', 'profile'].includes(viewId);
+                    const isOrderLink = button.id === 'nav-btn-order' || button.id === 'mobile-order-link';
+                    button.classList.toggle('hidden', isOrderLink ? currentUser?.role === 'admin' : !showInUserWorkspace);
+                }
+            });
             if (viewId === 'home') resumeCategoryAutoplay('view');
             else pauseCategoryAutoplay('view');
             if (viewId === 'client') renderClientDashboard();
@@ -2860,12 +3303,34 @@
                 startContactSlideshow();
             }
             if (viewId === 'profile') renderUserProfile();
+            if (viewId === 'promos') renderPublicPromos(activePromoFilter);
+            if (viewId === 'about') {
+                selectAboutWorkflow(0);
+                selectAboutFabric('dri');
+                initializeAboutMilestoneCounters();
+            }
             window.scrollTo({ top: 0, behavior: 'smooth' });
 
             // Highlight active nav
-            document.querySelectorAll('nav button').forEach(b => b.classList.remove('text-brand-blue', 'font-bold'));
+            document.querySelectorAll('nav button').forEach(b => b.classList.remove('text-brand-blue', 'font-bold', 'nav-link-active'));
             if(document.getElementById(`nav-btn-${viewId}`)) {
                 document.getElementById(`nav-btn-${viewId}`).classList.add('text-brand-blue', 'font-bold');
+                document.getElementById(`nav-btn-${viewId}`).classList.add('nav-link-active');
+            }
+            const mobileNavMap = {
+                home: 'mobile-home-link',
+                catalog: 'mobile-catalog-link',
+                promos: 'mobile-promos-link',
+                order: 'mobile-order-link',
+                about: 'mobile-about-link',
+                contact: 'mobile-contact-link',
+                client: 'mobile-client-link',
+                profile: 'mobile-profile-link',
+                admin: 'mobile-admin-link'
+            };
+            if (mobileNavMap[viewId]) {
+                const mobileButton = document.getElementById(mobileNavMap[viewId]);
+                if (mobileButton) mobileButton.classList.add('nav-link-active');
             }
         }
 
@@ -4286,9 +4751,6 @@
                         </div>
                         <div class="p-6">
                             <span class="text-xs font-bold text-brand-blue uppercase tracking-wider">${escapeHtml(item.category)}</span>
-                            <h3 class="text-lg font-bold text-slate-900 mt-1 mb-2">${escapeHtml(item.name)}</h3>
-                            <p class="text-xs text-slate-600 mb-4">${escapeHtml(item.desc)}</p>
-                            
                             <div class="space-y-1.5 text-xs text-slate-500 mb-4 bg-slate-50 p-3 rounded-xl border border-slate-100">
                                 <div class="flex items-center gap-2"><i class="fa-solid fa-check text-green-600"></i> ${escapeHtml(item.availability)}</div>
                                 <div class="flex items-center gap-2"><i class="fa-solid fa-clock text-brand-blue"></i> Lead Time: ${escapeHtml(item.leadTime)}</div>
@@ -4343,6 +4805,370 @@
             renderCatalogGrid('all', search);
         }
 
+        const ABOUT_WORKFLOW = [
+            { title: 'Design & Consultation', turnaround: '1–2 working days', equipment: 'Graphic workstation · Vector mockup tools', detail: 'We confirm collar, fabric, placement, colors, and artwork, then prepare a production-ready layout for review.', guarantee: 'No production starts until the mockup direction is approved.' },
+            { title: 'Full-Sublimation / Embroidery', turnaround: '2–4 working days', equipment: 'Large-format printer · Sublimation press · Embroidery machines', detail: 'Sublimation delivers full-bleed, fade-resistant color; embroidery adds durable raised thread branding for polos and logos.', guarantee: 'Approved artwork is checked for alignment, scaling, and color consistency.' },
+            { title: 'Precision Tailoring & Sewing', turnaround: '3–7 working days', equipment: 'Industrial cutters · Coverstitch machines · Sewing stations', detail: 'Garments are cut and assembled to the roster and size list, with reinforced seams and consistent finishing.', guarantee: 'Individual pieces are matched to the approved size and quantity list.' },
+            { title: 'Quality Control & Pickup', turnaround: '1 working day', equipment: 'Inspection tables · Folding and packing stations', detail: 'Finished pieces are inspected for stitch quality, print accuracy, measurements, and order completeness before packing.', guarantee: 'Final balance is due at pickup after a completed job-order review.' }
+        ];
+
+        function selectAboutWorkflow(index) {
+            document.querySelectorAll('.about-workflow-step').forEach((step, i) => {
+                const active = i === index;
+                step.classList.toggle('is-active', active);
+                step.setAttribute('aria-selected', String(active));
+            });
+            const item = ABOUT_WORKFLOW[index];
+            const preview = document.getElementById('about-workflow-preview');
+            if (!preview) return;
+            preview.innerHTML = `
+                <div class="flex min-h-52 flex-col justify-between bg-[#0F2A4A] p-6 text-white sm:p-8">
+                    <div><span class="text-xs font-black text-[#D4AF37]">STEP ${String(index + 1).padStart(2, '0')}</span><h3 class="mt-3 text-2xl font-extrabold">${item.title}</h3></div>
+                    <span class="mt-8 inline-flex w-fit rounded-full border border-[#D4AF37]/50 px-3 py-1 text-xs font-bold text-amber-200"><i class="fa-solid fa-clock mr-2"></i>${item.turnaround}</span>
+                </div>
+                <div class="p-6 sm:p-8"><p class="text-sm leading-7 text-slate-600">${item.detail}</p><dl class="mt-5 grid gap-3 sm:grid-cols-2"><div class="rounded-xl bg-slate-50 p-4"><dt class="text-[10px] font-black uppercase text-slate-400">Equipment</dt><dd class="mt-1 text-xs font-bold text-slate-800">${item.equipment}</dd></div><div class="rounded-xl bg-amber-50 p-4"><dt class="text-[10px] font-black uppercase text-amber-700">Quality guarantee</dt><dd class="mt-1 text-xs font-bold text-slate-800">${item.guarantee}</dd></div></dl></div>
+            `;
+        }
+
+        const ABOUT_FABRICS = {
+            dri: {
+                title: 'Dri-Fit & Full Sublimation',
+                copy: 'Best for basketball and volleyball jerseys that need breathable comfort and unrestricted full-bleed artwork.',
+                stretch: 92, breathability: 96, durability: 88,
+                details: [['Fabric feel', 'Lightweight, moisture-wicking, quick-dry'], ['Print method', 'Full sublimation'], ['Best for', 'Jerseys, team sets, vivid gradients']],
+                productId: 'basketball_jersey'
+            },
+            pique: {
+                title: 'Honeycomb / Pique Cotton',
+                copy: 'A structured polo option with a durable textured weave and a polished, professional collar.',
+                stretch: 58, breathability: 76, durability: 94,
+                details: [['Fabric feel', 'Structured, breathable, comfortable'], ['Print method', 'Embroidery or DTF'], ['Best for', 'Company polos, staff uniforms']],
+                productId: 'company_polo'
+            },
+            print: {
+                title: 'Computerized Embroidery vs. DTF',
+                copy: 'Compare a premium stitched finish with a flexible full-color print for the right logo placement.',
+                stretch: 72, breathability: 80, durability: 92,
+                details: [['Embroidery', 'Raised thread texture · Premium durability · Best for logos'], ['DTF', 'Flat high-detail print · Fast color transfer · Best for complex artwork'], ['Recommended', 'Embroidery for corporate polos; DTF for detailed event shirts']],
+                productId: 'company_tee'
+            }
+        };
+
+        function selectAboutFabric(key) {
+            document.querySelectorAll('.about-fabric-tab').forEach(tab => {
+                const active = tab.dataset.fabric === key;
+                tab.classList.toggle('is-active', active);
+                tab.setAttribute('aria-selected', String(active));
+            });
+            const item = ABOUT_FABRICS[key];
+            const preview = document.getElementById('about-fabric-preview');
+            if (!preview) return;
+            preview.innerHTML = `
+                <article class="grid gap-6 rounded-3xl border border-slate-200 bg-slate-50 p-6 shadow-sm lg:grid-cols-[1fr_1fr] sm:p-8">
+                    <div><span class="text-xs font-black uppercase tracking-[.15em] text-amber-700">${key === 'print' ? 'Decoration comparison' : 'Fabric profile'}</span><h3 class="mt-2 text-2xl font-extrabold text-[#0F2A4A]">${item.title}</h3><p class="mt-3 text-sm leading-7 text-slate-600">${item.copy}</p>
+                        <div class="mt-5 grid gap-3">${item.details.map(detail => `<div class="rounded-xl border border-slate-200 bg-white p-4"><span class="block text-[10px] font-black uppercase text-slate-400">${detail[0]}</span><strong class="mt-1 block text-xs text-slate-800">${detail[1]}</strong></div>`).join('')}</div>
+                    </div>
+                    <div class="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
+                        ${[['Stretch', item.stretch], ['Breathability', item.breathability], ['Durability', item.durability]].map(spec => `<div class="mb-5 last:mb-0"><div class="mb-2 flex justify-between text-xs font-bold text-slate-700"><span>${spec[0]}</span><span>${spec[1]}%</span></div><div class="about-spec-bar"><span style="width:${spec[1]}%"></span></div></div>`).join('')}
+                        <button type="button" onclick="selectItemForOrder('${item.productId}')" class="mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#0F2A4A] px-5 text-sm font-extrabold text-white transition hover:bg-brand-darkblue">Order With This Fabric <i class="fa-solid fa-arrow-right"></i></button>
+                    </div>
+                </article>
+            `;
+        }
+
+        function toggleAboutFaq(button) {
+            const item = button.closest('.about-faq-item');
+            const open = item.classList.toggle('is-open');
+            button.setAttribute('aria-expanded', String(open));
+            button.querySelector('.about-faq-icon').textContent = open ? '−' : '+';
+        }
+
+        function initializeAboutMilestoneCounters() {
+            const strip = document.getElementById('about-milestones');
+            if (!strip || strip.dataset.initialized) return;
+            strip.dataset.initialized = 'true';
+            const observer = new IntersectionObserver(entries => {
+                if (!entries.some(entry => entry.isIntersecting)) return;
+                strip.querySelectorAll('[data-about-counter]').forEach(counter => {
+                    const target = Number(counter.dataset.aboutCounter);
+                    const duration = 1200;
+                    const started = performance.now();
+                    const tick = now => {
+                        const progress = Math.min((now - started) / duration, 1);
+                        const eased = 1 - Math.pow(1 - progress, 3);
+                        counter.textContent = Math.round(target * eased).toLocaleString();
+                        if (progress < 1) requestAnimationFrame(tick);
+                    };
+                    requestAnimationFrame(tick);
+                });
+                observer.disconnect();
+            }, { threshold: 0.35 });
+            observer.observe(strip);
+        }
+
+        function loadPromos() {
+            try {
+                const saved = JSON.parse(localStorage.getItem(PROMOS_STORAGE_KEY) || 'null');
+                PROMO_ITEMS = Array.isArray(saved) && saved.length ? saved : DEFAULT_PROMOS.map(promo => ({ ...promo, tiers: promo.tiers.map(tier => ({ ...tier })) }));
+            } catch (error) {
+                console.error('Unable to load promos.', error);
+                PROMO_ITEMS = DEFAULT_PROMOS.map(promo => ({ ...promo, tiers: promo.tiers.map(tier => ({ ...tier })) }));
+            }
+        }
+
+        function savePromos() {
+            try {
+                localStorage.setItem(PROMOS_STORAGE_KEY, JSON.stringify(PROMO_ITEMS));
+                return true;
+            } catch (error) {
+                console.error('Unable to save promos.', error);
+                showToast('Promo changes could not be saved in this browser.', 'error');
+                return false;
+            }
+        }
+
+        function setPromoSelection(promoId, type, tierIndex) {
+            promoSelections[promoId] = { type, tier: tierIndex };
+            renderPublicPromos(activePromoFilter);
+        }
+
+        function claimPromo(promoId) {
+            const promo = PROMO_ITEMS.find(item => item.id === promoId);
+            if (!promo) return;
+            const selection = promoSelections[promoId] || { type: 'T-Shirt', tier: 0 };
+            const tier = promo.tiers[selection.tier];
+            const unitPrice = Math.round(promo.basePrice * (1 - tier.discount / 100));
+            switchView('order');
+            const serviceSelect = document.getElementById('order-service-select');
+            if (serviceSelect) {
+                const serviceId = selection.type === 'Polo Shirt' ? 'company_polo' : 'sublimation_tee';
+                if ([...serviceSelect.options].some(option => option.value === serviceId)) serviceSelect.value = serviceId;
+                updateOrderFormConfig();
+            }
+            const notes = document.getElementById('order-custom-notes');
+            if (notes) {
+                notes.value = `Claimed promo: ${promo.title}\nShirt type: ${selection.type}\nBundle tier: ${tier.label}\nQuantity: ${tier.qty}\nDiscount: ${tier.discount}%\nEstimated unit price: ₱${unitPrice.toLocaleString()}\nExtra shirts: ${tier.extra}`;
+            }
+            const quantity = document.getElementById('order-quantity-input');
+            if (quantity) {
+                quantity.value = tier.qty;
+                quantity.min = String(tier.qty);
+                calculateOrderTotal();
+            }
+            markBulkOrderDirty();
+            showToast(`${promo.title} selected. Bundle details were added to the order form.`, 'success');
+        }
+
+        function renderAdminPromos() {
+            const container = document.getElementById('admin-promos-list');
+            if (!container) return;
+            container.innerHTML = PROMO_ITEMS.map(promo => `
+                <article class="flex flex-col gap-3 rounded-2xl border border-slate-200 p-4 sm:flex-row sm:items-center sm:justify-between">
+                    <div><div class="flex items-center gap-2"><strong class="text-sm text-slate-900">${escapeHtml(promo.title)}</strong><span class="rounded-full ${promo.active ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-200 text-slate-600'} px-2 py-1 text-[10px] font-bold">${promo.active ? 'Active' : 'Inactive'}</span></div><p class="mt-1 text-xs text-slate-500">${escapeHtml(promo.category)} · Base ₱${promo.basePrice.toLocaleString()} · ${promo.tiers.length} tiers</p></div>
+                    <div class="flex gap-2">
+                        <button type="button" onclick="openPromoEditor('${promo.id}')" class="min-h-10 rounded-xl bg-slate-100 px-3 text-xs font-bold text-slate-700">Edit</button>
+                        <button type="button" onclick="togglePromoActive('${promo.id}')" class="min-h-10 rounded-xl ${promo.active ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800'} px-3 text-xs font-bold">${promo.active ? 'Deactivate' : 'Activate'}</button>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        function openPromoEditor(promoId = '') {
+            const existing = PROMO_ITEMS.find(promo => promo.id === promoId);
+            const title = window.prompt('Promo title', existing ? existing.title : '');
+            if (title === null) return;
+            const category = window.prompt('Category: Family Reunion, Christmas Party, or Halloween Party', existing ? existing.category : 'Family Reunion');
+            if (category === null) return;
+            const description = window.prompt('Promo description', existing ? existing.description : '');
+            if (description === null) return;
+            const basePrice = Number(window.prompt('Base shirt price', existing ? existing.basePrice : 350));
+            if (!title.trim() || !description.trim() || !Number.isFinite(basePrice) || basePrice <= 0) {
+                showToast('Promo title, description, and a valid base price are required.', 'error');
+                return;
+            }
+            const theme = category === 'Christmas Party' ? 'christmas' : category === 'Halloween Party' ? 'halloween' : 'family';
+            if (existing) {
+                Object.assign(existing, { title: title.trim(), category, description: description.trim(), basePrice, theme });
+            } else {
+                PROMO_ITEMS.push({
+                    id: `promo-${Date.now()}`,
+                    category,
+                    title: title.trim(),
+                    theme,
+                    badge: 'Special Package',
+                    description: description.trim(),
+                    basePrice,
+                    tiers: [
+                        { qty: 20, discount: 5, extra: 1, label: '20–29 pcs' },
+                        { qty: 30, discount: 10, extra: 2, label: '30–49 pcs' },
+                        { qty: 50, discount: 15, extra: 3, label: '50+ pcs' }
+                    ],
+                    active: true
+                });
+            }
+            savePromos();
+            renderAdminPromos();
+            renderPublicPromos(activePromoFilter);
+            showToast(existing ? 'Promo updated.' : 'Promo added.', 'success');
+        }
+
+        function togglePromoActive(promoId) {
+            const promo = PROMO_ITEMS.find(item => item.id === promoId);
+            if (!promo) return;
+            promo.active = !promo.active;
+            savePromos();
+            renderAdminPromos();
+            renderPublicPromos(activePromoFilter);
+            showToast(`Promo ${promo.active ? 'activated' : 'deactivated'}.`, 'success');
+        }
+
+        let activePromoFilter = 'All Promos';
+        let PROMO_ITEMS = [];
+        let promoSelections = {};
+
+        const DEFAULT_PROMOS = [
+            {
+                id: 'family-reunion',
+                category: 'Family Reunion',
+                title: 'Family Reunion Bundle',
+                theme: 'family',
+                badge: 'Warm Family Deal',
+                description: 'Matching reunion shirts or polos with your family crest and free group layout.',
+                basePrice: 350,
+                tiers: [
+                    { qty: 20, discount: 5, extra: 1, label: '20–29 pcs' },
+                    { qty: 30, discount: 10, extra: 2, label: '30–49 pcs' },
+                    { qty: 50, discount: 15, extra: 3, label: '50+ pcs' }
+                ],
+                active: true
+            },
+            {
+                id: 'christmas-party',
+                category: 'Christmas Party',
+                title: 'Christmas Party Package',
+                theme: 'christmas',
+                badge: 'Festive Year-End',
+                description: 'Corporate, barkada, and clan tees or polos with holiday bundles and festive prints.',
+                basePrice: 350,
+                tiers: [
+                    { qty: 20, discount: 8, extra: 1, label: '20–29 pcs' },
+                    { qty: 30, discount: 12, extra: 2, label: '30–49 pcs' },
+                    { qty: 50, discount: 18, extra: 4, label: '50+ pcs' }
+                ],
+                active: true
+            },
+            {
+                id: 'halloween-party',
+                category: 'Halloween Party',
+                title: 'Halloween Costume Tee',
+                theme: 'halloween',
+                badge: 'Spooky Glow Package',
+                description: 'Themed group shirts with spooky artwork and optional glow-in-the-dark print accents.',
+                basePrice: 390,
+                tiers: [
+                    { qty: 15, discount: 5, extra: 1, label: '15–24 pcs' },
+                    { qty: 25, discount: 12, extra: 2, label: '25–39 pcs' },
+                    { qty: 40, discount: 18, extra: 3, label: '40+ pcs' }
+                ],
+                active: true
+            }
+        ];
+
+        function scrollToPublicSection(sectionId) {
+            switchView('home');
+            requestAnimationFrame(() => {
+                document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+            document.querySelectorAll('nav button').forEach(button => button.classList.remove('nav-link-active', 'text-brand-blue', 'font-bold'));
+            const desktopId = sectionId === 'promos' ? 'nav-btn-promos' : sectionId === 'best-sellers' ? 'nav-btn-best-sellers' : null;
+            const mobileId = sectionId === 'promos' ? 'mobile-promos-link' : sectionId === 'best-sellers' ? 'mobile-best-sellers-link' : null;
+            [desktopId, mobileId].forEach(id => {
+                const button = id ? document.getElementById(id) : null;
+                if (button) button.classList.add('nav-link-active', 'text-brand-blue', 'font-bold');
+            });
+        }
+
+        function renderPublicPromos(filter = activePromoFilter) {
+            activePromoFilter = filter;
+            const filters = ['All Promos', 'Family Reunion', 'Christmas Party', 'Halloween Party'];
+            const filterMarkup = name => `<button type="button" class="promo-filter-pill min-h-11 whitespace-nowrap rounded-full border border-slate-200 bg-white px-4 text-xs font-bold text-slate-700 ${name === activePromoFilter ? 'is-active' : ''}" onclick="renderPublicPromos('${name}')">${name}</button>`;
+            const filterContainer = document.getElementById('promo-view-filters');
+            const oldFilterContainer = document.getElementById('promo-filters');
+            if (filterContainer) filterContainer.innerHTML = filters.map(filterMarkup).join('');
+            if (oldFilterContainer) oldFilterContainer.innerHTML = filters.map(filterMarkup).join('');
+            const visible = PROMO_ITEMS.filter(promo => promo.active && (activePromoFilter === 'All Promos' || promo.category === activePromoFilter));
+            const markup = visible.map(promo => {
+                const firstTier = promo.tiers[0];
+                promoSelections[promo.id] = promoSelections[promo.id] || { type: 'T-Shirt', tier: 0 };
+                const selection = promoSelections[promo.id];
+                const tier = promo.tiers[selection.tier];
+                const unitPrice = Math.round(promo.basePrice * (1 - tier.discount / 100));
+                const total = unitPrice * tier.qty;
+                const inclusions = [
+                    'Custom event layout',
+                    tier.extra ? `${tier.extra} extra shirt${tier.extra > 1 ? 's' : ''} included` : 'Special tier bonus',
+                    promo.theme === 'halloween' ? 'Glow print upgrade option' : 'One free design revision'
+                ];
+                return `
+                    <article class="promo-card rounded-3xl p-5 sm:p-6" data-theme="${promo.theme}">
+                        <div class="flex items-start justify-between gap-3">
+                            <span class="rounded-full bg-white/90 px-3 py-1.5 text-[10px] font-black uppercase tracking-wider text-[#0b1b4d]">${escapeHtml(promo.badge)}</span>
+                            <span class="text-[10px] font-black uppercase tracking-wider ${promo.theme === 'halloween' ? 'text-amber-300' : 'text-slate-500'}">${escapeHtml(promo.category)}</span>
+                        </div>
+                        <h3 class="mt-5 text-xl font-extrabold">${escapeHtml(promo.title)}</h3>
+                        <p class="promo-muted mt-2 min-h-[48px] text-sm leading-6 ${promo.theme === 'halloween' ? 'text-slate-200' : 'text-slate-600'}">${escapeHtml(promo.description)}</p>
+                        <fieldset class="mt-5">
+                            <legend class="mb-2 text-[10px] font-black uppercase tracking-wider ${promo.theme === 'halloween' ? 'text-slate-300' : 'text-slate-500'}">Shirt type</legend>
+                            <div class="grid grid-cols-2 gap-2">
+                                ${['T-Shirt', 'Polo Shirt'].map(type => `<button type="button" class="promo-type-button min-h-11 rounded-xl border ${selection.type === type ? 'is-active' : 'border-slate-200 bg-white text-slate-700'} text-xs font-bold" onclick="setPromoSelection('${promo.id}','${type}',${selection.tier})">${type}</button>`).join('')}
+                            </div>
+                        </fieldset>
+                        <fieldset class="mt-4">
+                            <legend class="mb-2 text-[10px] font-black uppercase tracking-wider ${promo.theme === 'halloween' ? 'text-slate-300' : 'text-slate-500'}">Quantity tier</legend>
+                            <div class="flex flex-wrap gap-2">
+                                ${promo.tiers.map((tier, index) => `<button type="button" class="promo-tier-button min-h-10 rounded-xl border ${selection.tier === index ? 'is-active' : 'border-slate-200 bg-white text-slate-700'} px-3 text-[10px] font-bold" onclick="setPromoSelection('${promo.id}','${selection.type}',${index})">${tier.label}</button>`).join('')}
+                            </div>
+                        </fieldset>
+                        <div class="promo-inclusions mt-5 rounded-2xl border border-slate-200 bg-white/70 p-4">
+                            <div class="flex items-end justify-between gap-3">
+                                <div><span class="block text-[10px] font-bold uppercase ${promo.theme === 'halloween' ? 'text-slate-300' : 'text-slate-500'}">Bundle estimate</span><strong class="text-2xl font-black ${promo.theme === 'halloween' ? 'text-amber-300' : 'text-brand-blue'}">₱${total.toLocaleString()}</strong></div>
+                                <span class="rounded-full bg-emerald-100 px-2 py-1 text-[10px] font-black text-emerald-800">${tier.discount}% OFF</span>
+                            </div>
+                            <div class="mt-3 space-y-1 text-xs ${promo.theme === 'halloween' ? 'text-slate-200' : 'text-slate-600'}">
+                                ${inclusions.map(inclusion => `<div><i class="fa-solid fa-check mr-2 text-emerald-500"></i>${escapeHtml(inclusion)}</div>`).join('')}
+                            </div>
+                        </div>
+                        <button type="button" onclick="claimPromo('${promo.id}')" class="mt-5 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#facc15] px-4 text-sm font-extrabold text-[#0b1b4d] shadow-sm transition hover:-translate-y-0.5 hover:bg-yellow-300">Claim Promo <i class="fa-solid fa-arrow-right"></i></button>
+                    </article>
+                `;
+            }).join('');
+            const grid = document.getElementById('promo-view-grid');
+            const oldGrid = document.getElementById('public-promos-grid');
+            if (grid) grid.innerHTML = markup || '<div class="col-span-full rounded-2xl border border-dashed border-slate-300 p-10 text-center text-sm text-slate-500">No active promos in this category.</div>';
+            if (oldGrid) oldGrid.innerHTML = markup;
+        }
+
+        function renderBestSellers() {
+            const items = getPublishedCatalog().filter(item => item.badge === 'Best Seller').slice(0, 4);
+            const fallback = getPublishedCatalog().slice(0, 4);
+            const products = items.length >= 4 ? items : [...items, ...fallback.filter(item => !items.includes(item))].slice(0, 4);
+            document.getElementById('best-sellers-grid').innerHTML = products.map(item => `
+                <article class="best-seller-card overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
+                    <div class="relative h-44 bg-slate-50">
+                        <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}" loading="lazy" class="h-full w-full object-contain p-4">
+                        <span class="absolute left-3 top-3 rounded-full bg-[#facc15] px-3 py-1 text-[10px] font-black text-[#0b1b4d]">BEST SELLER</span>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-extrabold text-[#0b1b4d]">${escapeHtml(item.name)}</h3>
+                        <div class="mt-3 flex items-end justify-between gap-3">
+                            <div><span class="block text-[10px] font-bold uppercase text-slate-400">Starting price</span><span class="text-lg font-black text-brand-blue">₱${item.basePrice.toLocaleString()}</span></div>
+                            <button type="button" onclick="openProductModal('${escapeHtml(item.id)}')" class="min-h-10 rounded-xl bg-slate-100 px-3 text-xs font-bold text-slate-700 hover:bg-slate-200">Details</button>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+        }
+
         // --- Product Quick View Modal ---
         function openProductModal(itemId, trigger = document.activeElement) {
             const item = CATALOG_ITEMS.find(i => i.id === itemId);
@@ -4367,7 +5193,6 @@
                         <div>
                             <span class="text-[10px] font-extrabold uppercase tracking-[.15em] text-brand-blue">${escapeHtml(item.category)}</span>
                             <h2 id="modal-product-title" class="mt-1 pr-9 text-xl font-extrabold text-slate-900 sm:text-2xl">${escapeHtml(item.name)}</h2>
-                            <p class="mt-2 text-sm leading-relaxed text-slate-600">${escapeHtml(item.fullDesc || item.desc)}</p>
                         </div>
                         <div class="grid grid-cols-2 gap-3 rounded-xl bg-slate-50 p-3 text-xs text-slate-600">
                             <div><b>Minimum order:</b><br>${item.moq} ${escapeHtml(item.unit)}</div>
@@ -4625,6 +5450,7 @@
         }
 
         function addRosterRow() {
+            markBulkOrderDirty();
             const tbody = document.getElementById('roster-table-body');
             const count = tbody.querySelectorAll('.roster-row').length + 1;
             document.getElementById('order-quantity-input').value = count;
@@ -4642,6 +5468,7 @@
                 return;
             }
 
+            markBulkOrderDirty();
             button.closest('.roster-row').remove();
             quantityInput.value = tbody.querySelectorAll('.roster-row').length;
             calculateOrderTotal();
@@ -4650,6 +5477,7 @@
         function toggleJerseyNumbers() {
             const productId = document.getElementById('order-service-select').value;
             if (productId !== 'sublimation_tee') return;
+            markBulkOrderDirty();
             jerseyNumbersEnabled = !jerseyNumbersEnabled;
             updateJerseyNumberControls();
         }
@@ -4807,7 +5635,7 @@
                 depositReceived: false,
                 paymentPlan: paymentPlan,
                 paymentMethod: paymentMethod,
-                status: 'PENDING (Awaiting In-Person Deposit)',
+                status: STATUS_PENDING_DEPOSIT,
                 createdAt: new Date().toISOString(),
                 completedAt: null,
                 pickupDate: null,
@@ -4834,6 +5662,7 @@
             refreshAdminData();
 
             if (currentUser.role !== 'admin') renderClientDashboard();
+            closeOrderModal(true);
             switchView(currentUser.role === 'admin' ? 'admin' : 'client');
             openOrderSuccessModal(newOrder, currentUser.role === 'admin');
         }
@@ -4855,7 +5684,7 @@
             };
             modal.classList.remove('hidden');
             modal.classList.add('flex');
-            document.body.classList.add('overflow-hidden');
+            syncModalScrollLock();
             actionButton.focus();
         }
 
@@ -4863,7 +5692,7 @@
             const modal = document.getElementById('order-success-modal');
             modal.classList.add('hidden');
             modal.classList.remove('flex');
-            document.body.classList.remove('overflow-hidden');
+            syncModalScrollLock();
         }
 
         // --- Authentication & RBAC ---
@@ -4871,19 +5700,66 @@
             { username: 'user123', password: '123', name: 'John Captain', team: 'Tigers FC', role: 'customer', email: 'john@tigers.com', phone: '09123456789' },
             { username: 'admin123', password: '123', name: 'GLT Master Admin', team: 'G.L.T. Headquarters', role: 'admin', email: 'owner@gltgarments.com', phone: '09988776655' }
         ];
+        // Add the Facebook Login app ID here before enabling the live SDK flow.
+        const FACEBOOK_APP_ID = '';
+        const OTP_DEMO_STORAGE_KEY = 'glt-garments-otp-customers-v1';
+        const otpFlows = {
+            login: { code: '', contact: '', expiresAt: 0, resendAt: 0, timer: null },
+            signup: { code: '', contact: '', expiresAt: 0, resendAt: 0, timer: null }
+        };
+        let authModes = { login: 'password', signup: 'password' };
+
+        function loadDemoOtpCustomers() {
+            try {
+                const saved = JSON.parse(localStorage.getItem(OTP_DEMO_STORAGE_KEY) || '[]');
+                if (!Array.isArray(saved)) return;
+                saved.forEach(user => {
+                    if (user && user.role === 'customer' && typeof user.username === 'string'
+                        && !registeredUsers.some(existing => existing.username === user.username)) {
+                        registeredUsers.push(user);
+                    }
+                });
+            } catch (error) {
+                console.error('Unable to load OTP demo accounts.', error);
+            }
+        }
+
+        function saveDemoOtpCustomer(user) {
+            try {
+                const existing = JSON.parse(localStorage.getItem(OTP_DEMO_STORAGE_KEY) || '[]');
+                const customers = Array.isArray(existing) ? existing.filter(item => item && item.username !== user.username) : [];
+                customers.push({
+                    username: user.username,
+                    name: user.name,
+                    team: user.team || '',
+                    role: 'customer',
+                    email: user.email || '',
+                    phone: user.phone || ''
+                });
+                localStorage.setItem(OTP_DEMO_STORAGE_KEY, JSON.stringify(customers));
+                return true;
+            } catch (error) {
+                console.error('Unable to save the OTP demo account.', error);
+                showToast('Your account could not be saved in this browser. Check available storage.', 'error');
+                return false;
+            }
+        }
+        loadDemoOtpCustomers();
 
         function openAuthModal() {
             switchAuthTab('login');
             const authFrame = document.getElementById('auth-modal');
             authFrame.classList.remove('hidden');
-            document.body.classList.add('overflow-hidden');
+            syncModalScrollLock();
             window.setTimeout(() => document.getElementById('login-username').focus(), 50);
         }
 
         function closeAuthModal() {
             document.getElementById('auth-modal').classList.add('hidden');
-            document.body.classList.remove('overflow-hidden');
-            switchView('home');
+            syncModalScrollLock();
+            if (document.getElementById('view-order').classList.contains('hidden')) {
+                switchView('home');
+            }
         }
 
         document.addEventListener('keydown', event => {
@@ -4895,6 +5771,10 @@
         function switchAuthTab(tab) {
             const loginTab = document.getElementById('auth-tab-login');
             const signupTab = document.getElementById('auth-tab-signup');
+            resetOtpFlow('login');
+            resetOtpFlow('signup');
+            setAuthMode('login', 'password');
+            setAuthMode('signup', 'password');
             if (tab === 'login') {
                 document.getElementById('login-form').classList.remove('hidden');
                 document.getElementById('signup-form').classList.add('hidden');
@@ -4910,8 +5790,216 @@
                 loginTab.className = 'py-2.5 rounded-lg text-slate-600 hover:text-[#0F2A4A] text-sm font-bold transition';
                 signupTab.setAttribute('aria-selected', 'true');
                 loginTab.setAttribute('aria-selected', 'false');
+                window.setTimeout(() => document.getElementById('signup-fullname').focus(), 0);
             }
         }
+
+        function setAuthMode(flow, mode) {
+            authModes[flow] = mode;
+            const passwordPanel = document.getElementById(`${flow}-password-fields`);
+            const otpPanel = document.getElementById(`${flow}-otp-fields`);
+            const methodLabel = document.getElementById(`${flow}-method-label`);
+            const methodToggle = document.getElementById(`${flow}-method-toggle`);
+            if (!passwordPanel || !otpPanel) return;
+
+            passwordPanel.classList.toggle('hidden', mode === 'otp');
+            otpPanel.classList.toggle('hidden', mode !== 'otp');
+            passwordPanel.querySelectorAll('input, button').forEach(control => { control.disabled = mode === 'otp'; });
+            otpPanel.querySelectorAll('input, button').forEach(control => { control.disabled = mode !== 'otp'; });
+            if (methodLabel) methodLabel.innerText = mode === 'otp' ? 'Verify with a one-time code' : (flow === 'login' ? 'Sign in with your account' : 'Create account with a password');
+            if (methodToggle) methodToggle.innerText = mode === 'otp' ? 'Use password instead' : 'Use phone or email';
+            const nameInput = document.getElementById('signup-otp-name');
+            if (nameInput) nameInput.required = mode === 'otp';
+        }
+
+        function toggleOtpMode(flow) {
+            const nextMode = authModes[flow] === 'otp' ? 'password' : 'otp';
+            resetOtpFlow(flow);
+            setAuthMode(flow, nextMode);
+            if (nextMode === 'otp') {
+                const contact = document.getElementById(`${flow}-otp-contact`);
+                if (flow === 'login' && document.getElementById('login-username').value.includes('@')) {
+                    contact.value = document.getElementById('login-username').value.trim();
+                } else if (flow === 'signup') {
+                    contact.value = document.getElementById('signup-email').value.trim()
+                        || document.getElementById('signup-phone').value.trim();
+                    document.getElementById('signup-otp-name').value = document.getElementById('signup-fullname').value.trim();
+                    document.getElementById('signup-otp-team').value = document.getElementById('signup-team').value.trim();
+                }
+                window.setTimeout(() => contact.focus(), 0);
+            }
+        }
+
+        function resetOtpFlow(flow) {
+            const state = otpFlows[flow];
+            if (!state) return;
+            if (state.timer) window.clearInterval(state.timer);
+            state.code = '';
+            state.contact = '';
+            state.expiresAt = 0;
+            state.resendAt = 0;
+            state.timer = null;
+            const step = document.getElementById(`${flow}-otp-step`);
+            if (step) step.classList.add('hidden');
+            const inputs = document.querySelectorAll(`[data-otp-inputs="${flow}"] .otp-digit`);
+            inputs.forEach(input => { input.value = ''; });
+            const timer = document.getElementById(`${flow}-otp-timer`);
+            if (timer) timer.textContent = '';
+            const send = document.getElementById(`${flow}-otp-send`);
+            if (send) send.disabled = false;
+            const resend = document.getElementById(`${flow}-otp-resend`);
+            if (resend) resend.disabled = true;
+        }
+
+        function normalizeAuthContact(value) {
+            const contact = String(value || '').trim();
+            if (contact.includes('@')) {
+                const email = contact.toLowerCase();
+                return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? { type: 'email', value: email } : null;
+            }
+            const compactPhone = contact.replace(/[\s()-]/g, '');
+            return /^(09\d{9}|\+639\d{9})$/.test(compactPhone)
+                ? { type: 'phone', value: compactPhone }
+                : null;
+        }
+
+        function findUserByContact(contact) {
+            return registeredUsers.find(user => contact.type === 'email'
+                ? (user.email || '').toLowerCase() === contact.value
+                : (user.phone || '').replace(/[\s()-]/g, '') === contact.value);
+        }
+
+        function sendOtpCode(flow, isResend = false) {
+            if (authModes[flow] !== 'otp') return;
+            const state = otpFlows[flow];
+            if (isResend && Date.now() < state.resendAt) return;
+            const input = document.getElementById(`${flow}-otp-contact`);
+            const contact = normalizeAuthContact(input.value);
+            if (!contact) {
+                input.setCustomValidity('Enter a valid email address or Philippine mobile number (09XXXXXXXXX or +639XXXXXXXXX).');
+                input.reportValidity();
+                input.setCustomValidity('');
+                return;
+            }
+            if (flow === 'login' && !findUserByContact(contact)) {
+                showToast('No account uses that phone or email. Choose Create Account to register.', 'error');
+                return;
+            }
+            if (flow === 'signup' && findUserByContact(contact)) {
+                showToast('An account already uses that phone or email. Switch to Sign In to continue.', 'error');
+                return;
+            }
+            if (flow === 'signup' && !document.getElementById('signup-otp-name').value.trim()) {
+                document.getElementById('signup-otp-name').focus();
+                showToast('Enter your name before requesting a verification code.', 'error');
+                return;
+            }
+
+            state.contact = contact.value;
+            const randomValue = window.crypto?.getRandomValues
+                ? window.crypto.getRandomValues(new Uint32Array(1))[0]
+                : Math.floor(Math.random() * 1000000);
+            state.code = String(randomValue % 1000000).padStart(6, '0');
+            state.expiresAt = Date.now() + 5 * 60 * 1000;
+            state.resendAt = Date.now() + 60 * 1000;
+
+            // Production hook: send this code to an authenticated SMS/email OTP service.
+            // Never expose generated verification codes in a production browser response.
+            document.getElementById(`${flow}-otp-demo`).innerHTML =
+                `<strong>Demo verification code:</strong> <span class="font-mono text-base font-extrabold">${state.code}</span><br><span class="mt-1 inline-block">Demo mode only — live SMS/email delivery needs a backend provider.</span>`;
+            document.getElementById(`${flow}-otp-step`).classList.remove('hidden');
+            document.getElementById(`${flow}-otp-send`).disabled = true;
+            document.getElementById(`${flow}-otp-resend`).disabled = true;
+            document.querySelectorAll(`[data-otp-inputs="${flow}"] .otp-digit`).forEach(inputEl => { inputEl.value = ''; });
+            document.querySelector(`[data-otp-inputs="${flow}"] .otp-digit`).focus();
+            showToast(isResend ? 'A new demo verification code is ready.' : 'Verification code generated for this demo.', 'info');
+            updateOtpTimer(flow);
+            if (state.timer) window.clearInterval(state.timer);
+            state.timer = window.setInterval(() => updateOtpTimer(flow), 1000);
+        }
+
+        function updateOtpTimer(flow) {
+            const state = otpFlows[flow];
+            const remaining = Math.max(0, Math.ceil((state.resendAt - Date.now()) / 1000));
+            document.getElementById(`${flow}-otp-timer`).textContent = remaining > 0
+                ? `Resend available in ${remaining}s` : 'You can request another code.';
+            document.getElementById(`${flow}-otp-resend`).disabled = remaining > 0;
+            if (remaining === 0 && state.timer) {
+                window.clearInterval(state.timer);
+                state.timer = null;
+            }
+        }
+
+        function getOtpInputCode(flow) {
+            return Array.from(document.querySelectorAll(`[data-otp-inputs="${flow}"] .otp-digit`))
+                .map(input => input.value).join('');
+        }
+
+        document.querySelectorAll('.otp-digit').forEach(input => {
+            input.addEventListener('input', () => {
+                input.value = input.value.replace(/\D/g, '').slice(-1);
+                if (input.value) input.nextElementSibling?.focus();
+            });
+            input.addEventListener('keydown', event => {
+                if (event.key === 'Backspace' && !input.value) input.previousElementSibling?.focus();
+                if (event.key === 'ArrowLeft') input.previousElementSibling?.focus();
+                if (event.key === 'ArrowRight') input.nextElementSibling?.focus();
+            });
+            input.addEventListener('paste', event => {
+                const digits = (event.clipboardData?.getData('text') || '').replace(/\D/g, '').slice(0, 6);
+                if (!digits) return;
+                event.preventDefault();
+                const group = input.closest('[data-otp-inputs]');
+                const inputs = Array.from(group.querySelectorAll('.otp-digit'));
+                const start = inputs.indexOf(input);
+                digits.split('').forEach((digit, offset) => {
+                    if (inputs[start + offset]) inputs[start + offset].value = digit;
+                });
+                inputs[Math.min(start + digits.length, inputs.length - 1)].focus();
+            });
+        });
+
+        function validateSignupPassword(password, confirmation) {
+            const rules = {
+                length: password.length >= 8,
+                upper: /[A-Z]/.test(password),
+                lower: /[a-z]/.test(password),
+                number: /\d/.test(password),
+                special: /[^A-Za-z0-9]/.test(password),
+                match: password.length > 0 && password === confirmation
+            };
+            Object.entries(rules).forEach(([rule, valid]) => {
+                const element = document.querySelector(`[data-password-rule="${rule}"]`);
+                element.classList.toggle('is-valid', valid);
+                element.textContent = `${valid ? '✓' : '○'} ${{
+                    length: '8+ characters', upper: 'Uppercase letter', lower: 'Lowercase letter',
+                    number: 'Number', special: 'Special character', match: 'Passwords match'
+                }[rule]}`;
+            });
+            const score = Object.values(rules).filter(Boolean).length;
+            const strength = document.getElementById('signup-password-strength');
+            const bar = document.getElementById('signup-password-strength-bar');
+            const labels = ['Very weak', 'Very weak', 'Weak', 'Fair', 'Good', 'Strong', 'Strong'];
+            const colors = ['#ef4444', '#ef4444', '#f97316', '#eab308', '#84cc16', '#16a34a', '#16a34a'];
+            strength.textContent = password ? labels[score] : 'Strength';
+            strength.className = `min-w-16 text-right text-[10px] font-bold ${score >= 4 ? 'text-emerald-700' : 'text-slate-500'}`;
+            bar.style.width = `${Math.round(score / 6 * 100)}%`;
+            bar.style.backgroundColor = colors[score];
+            return Object.values(rules).every(Boolean);
+        }
+
+        document.getElementById('signup-password').addEventListener('input', () => {
+            validateSignupPassword(
+                document.getElementById('signup-password').value,
+                document.getElementById('signup-password-confirm').value
+            );
+        });
+        document.getElementById('signup-password-confirm').addEventListener('input', () => {
+            validateSignupPassword(
+                document.getElementById('signup-password').value,
+                document.getElementById('signup-password-confirm').value
+            );
+        });
 
         function togglePasswordVisibility(inputId, button) {
             const input = document.getElementById(inputId);
@@ -4919,6 +6007,118 @@
             input.type = isPassword ? 'text' : 'password';
             button.setAttribute('aria-label', isPassword ? 'Hide password' : 'Show password');
             button.innerHTML = `<i class="fa-solid ${isPassword ? 'fa-eye-slash' : 'fa-eye'}"></i>`;
+        }
+
+        function loadFacebookSdk() {
+            if (!FACEBOOK_APP_ID || !['http:', 'https:'].includes(window.location.protocol)) {
+                return Promise.resolve(false);
+            }
+            if (window.FB) return Promise.resolve(true);
+            return new Promise(resolve => {
+                let settled = false;
+                const finish = loaded => {
+                    if (settled) return;
+                    settled = true;
+                    resolve(loaded);
+                };
+                window.fbAsyncInit = function() {
+                    window.FB.init({
+                        appId: FACEBOOK_APP_ID,
+                        cookie: true,
+                        xfbml: false,
+                        version: 'v20.0'
+                    });
+                    finish(true);
+                };
+                const existing = document.getElementById('facebook-jssdk');
+                if (!existing) {
+                    const script = document.createElement('script');
+                    script.id = 'facebook-jssdk';
+                    script.async = true;
+                    script.defer = true;
+                    script.crossOrigin = 'anonymous';
+                    script.src = 'https://connect.facebook.net/en_US/sdk.js';
+                    script.onerror = () => finish(false);
+                    document.head.appendChild(script);
+                }
+                window.setTimeout(() => finish(Boolean(window.FB)), 8000);
+            });
+        }
+
+        async function handleSocialSignIn(provider) {
+            if (provider === 'facebook' && FACEBOOK_APP_ID && ['http:', 'https:'].includes(window.location.protocol)) {
+                const loaded = await loadFacebookSdk();
+                if (!loaded || !window.FB) {
+                    showToast('Facebook Login could not load. Check the App ID, allowed domains, and network, then try again.', 'error');
+                    return;
+                }
+                window.FB.login(response => {
+                    if (!response.authResponse) {
+                        showToast('Facebook sign-in was cancelled.', 'info');
+                        return;
+                    }
+                    window.FB.api('/me', { fields: 'name,email' }, profile => {
+                        if (!profile || !profile.email) {
+                            showToast('Facebook did not provide an email address. Use phone/email sign-in instead.', 'error');
+                            return;
+                        }
+                        finishSocialSignIn('facebook', profile);
+                    });
+                }, { scope: 'public_profile,email' });
+                return;
+            }
+
+            const providerName = provider === 'google' ? 'Google' : 'Facebook';
+            const identityEmail = window.prompt(`${providerName} demo sign-in: enter an email address to match or create a customer account.`);
+            if (!identityEmail) return;
+            const contact = normalizeAuthContact(identityEmail);
+            if (!contact || contact.type !== 'email') {
+                showToast('Enter a valid email address for demo social sign-in.', 'error');
+                return;
+            }
+            const matched = registeredUsers.find(user => (user.email || '').toLowerCase() === contact.value);
+            const displayName = matched ? matched.name : window.prompt('Enter the name for this demo customer account.');
+            if (!displayName) return;
+            finishSocialSignIn(provider, { email: contact.value, name: displayName });
+        }
+
+        function finishSocialSignIn(provider, profile) {
+            const email = String(profile.email || '').trim().toLowerCase();
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                showToast('This social account did not return a valid email address.', 'error');
+                return;
+            }
+            const matched = registeredUsers.find(user => (user.email || '').toLowerCase() === email);
+            if (matched?.role === 'admin') {
+                showToast('Administrator accounts must use the standard username and password sign-in.', 'error');
+                return;
+            }
+            let user = matched;
+            if (!user) {
+                const stem = email.split('@')[0].toLowerCase().replace(/[^a-z0-9._-]/g, '').slice(0, 24) || 'customer';
+                let username = `${provider}_${stem}`;
+                let suffix = 1;
+                while (registeredUsers.some(existing => existing.username.toLowerCase() === username.toLowerCase())) {
+                    username = `${provider}_${stem}_${suffix++}`;
+                }
+                user = {
+                    username,
+                    name: String(profile.name || email.split('@')[0]).slice(0, 100),
+                    team: '',
+                    role: 'customer',
+                    email,
+                    phone: ''
+                };
+                if (!saveDemoOtpCustomer(user)) return;
+                registeredUsers.push(user);
+            }
+            currentUser = loadUserProfile(user);
+            persistAuthSession(user);
+            setAuthSessionUI();
+            const orderModalIsOpen = !document.getElementById('view-order').classList.contains('hidden');
+            closeAuthModal();
+            if (!orderModalIsOpen) switchView('home');
+            showToast(`Signed in to the customer view with ${provider === 'google' ? 'Google demo' : 'Facebook'}.`, 'success');
         }
 
         function handleForgotPassword() {
@@ -5079,6 +6279,31 @@
 
         function handleLogin(event) {
             event.preventDefault();
+            if (authModes.login === 'otp') {
+                const state = otpFlows.login;
+                const contact = normalizeAuthContact(document.getElementById('login-otp-contact').value);
+                if (!contact || contact.value !== state.contact || !state.code || Date.now() > state.expiresAt) {
+                    showToast('Request a fresh verification code for this phone or email.', 'error');
+                    return;
+                }
+                const enteredCode = getOtpInputCode('login');
+                if (enteredCode.length !== 6 || enteredCode !== state.code) {
+                    showToast('That verification code is incorrect. Check all six digits and try again.', 'error');
+                    return;
+                }
+                const otpUser = findUserByContact(contact);
+                if (!otpUser) {
+                    showToast('No customer account uses that phone or email. Create an account to continue.', 'error');
+                    return;
+                }
+                if (otpUser.role === 'admin') {
+                    showToast('Administrator accounts must use the standard username and password sign-in.', 'error');
+                    return;
+                }
+                completeAuthLogin(otpUser, false);
+                return;
+            }
+
             const loginIdentifier = document.getElementById('login-username').value.trim().toLowerCase();
             const p = document.getElementById('login-password').value.trim();
             const rememberLogin = document.getElementById('remember-me').checked;
@@ -5088,24 +6313,77 @@
                 usr.password === p
             );
             if (found) {
-                currentUser = loadUserProfile(found);
-                if (rememberLogin) {
-                    localStorage.setItem(REMEMBERED_LOGIN_KEY, found.username);
-                } else {
-                    localStorage.removeItem(REMEMBERED_LOGIN_KEY);
-                }
-                persistAuthSession(found);
-                setAuthSessionUI();
-                closeAuthModal();
-                switchView('home');
-                showToast(`Welcome back, ${found.name}!`, 'success');
+                completeAuthLogin(found, rememberLogin);
             } else {
                 showToast('Invalid username or password.', 'error');
             }
         }
 
+        function completeAuthLogin(user, rememberLogin) {
+            currentUser = loadUserProfile(user);
+            try {
+                if (rememberLogin) localStorage.setItem(REMEMBERED_LOGIN_KEY, user.username);
+                else localStorage.removeItem(REMEMBERED_LOGIN_KEY);
+            } catch (error) {
+                console.error('Unable to update the remembered sign-in.', error);
+            }
+            persistAuthSession(user);
+            setAuthSessionUI();
+            const orderModalIsOpen = !document.getElementById('view-order').classList.contains('hidden');
+            closeAuthModal();
+            if (!orderModalIsOpen || user.role === 'admin') {
+                switchView(user.role === 'admin' ? 'admin' : 'home');
+            }
+            showToast(`Welcome back, ${user.name}!`, 'success');
+        }
+
         function handleSignup(event) {
             event.preventDefault();
+            if (authModes.signup === 'otp') {
+                const state = otpFlows.signup;
+                const contact = normalizeAuthContact(document.getElementById('signup-otp-contact').value);
+                const name = document.getElementById('signup-otp-name').value.trim();
+                const team = document.getElementById('signup-otp-team').value.trim();
+                if (!contact || contact.value !== state.contact || !state.code || Date.now() > state.expiresAt) {
+                    showToast('Request a fresh verification code for this phone or email.', 'error');
+                    return;
+                }
+                if (!name) {
+                    document.getElementById('signup-otp-name').focus();
+                    showToast('Enter your name to create an account.', 'error');
+                    return;
+                }
+                const enteredCode = getOtpInputCode('signup');
+                if (enteredCode.length !== 6 || enteredCode !== state.code) {
+                    showToast('That verification code is incorrect. Check all six digits and try again.', 'error');
+                    return;
+                }
+                if (findUserByContact(contact)) {
+                    showToast('An account already uses that phone or email. Switch to Sign In to continue.', 'error');
+                    return;
+                }
+                const identity = contact.type === 'email' ? contact.value.split('@')[0] : contact.value.replace(/\D/g, '');
+                const stem = identity.toLowerCase().replace(/[^a-z0-9._-]/g, '').slice(0, 24) || 'customer';
+                let username = `otp_${stem}`;
+                let suffix = 1;
+                while (registeredUsers.some(user => user.username.toLowerCase() === username.toLowerCase())) {
+                    username = `otp_${stem}_${suffix++}`;
+                }
+                const newOtpUser = {
+                    username,
+                    name: name.slice(0, 100),
+                    team: team.slice(0, 100),
+                    role: 'customer',
+                    email: contact.type === 'email' ? contact.value : '',
+                    phone: contact.type === 'phone' ? contact.value : ''
+                };
+                if (!saveDemoOtpCustomer(newOtpUser)) return;
+                registeredUsers.push(newOtpUser);
+                completeAuthLogin(newOtpUser, false);
+                showToast(`Account created successfully! Welcome, ${newOtpUser.name}`, 'success');
+                return;
+            }
+
             const name = document.getElementById('signup-fullname').value.trim();
             const team = document.getElementById('signup-team').value.trim();
             const email = document.getElementById('signup-email').value.trim();
@@ -5114,6 +6392,11 @@
             const password = document.getElementById('signup-password').value.trim();
             const passwordConfirmation = document.getElementById('signup-password-confirm').value;
 
+            if (!validateSignupPassword(password, passwordConfirmation)) {
+                showToast('Your password must meet every listed rule and match the confirmation.', 'error');
+                document.getElementById(password === passwordConfirmation ? 'signup-password' : 'signup-password-confirm').focus();
+                return;
+            }
             if (password !== passwordConfirmation) {
                 showToast('The passwords do not match. Please check both fields.', 'error');
                 return;
@@ -5147,8 +6430,41 @@
 
         function setAuthSessionUI() {
             document.body.classList.toggle('user-authenticated', Boolean(currentUser));
+            document.body.classList.toggle('admin-authenticated', Boolean(currentUser && currentUser.role === 'admin'));
             if (currentUser) resumeCategoryAutoplay('auth');
             else pauseCategoryAutoplay('auth');
+            const publicLandingNavIds = [
+                'nav-btn-home',
+                'nav-btn-catalog',
+                'nav-btn-order',
+                'nav-btn-client',
+                'nav-btn-promos',
+                'nav-btn-best-sellers',
+                'nav-btn-about',
+                'nav-btn-contact',
+                'mobile-home-link',
+                'mobile-catalog-link',
+                'mobile-order-link',
+                'mobile-client-link',
+                'mobile-promos-link',
+                'mobile-best-sellers-link',
+                'mobile-about-link',
+                'mobile-contact-link'
+            ];
+            const nonAdminWorkspaceNavIds = [
+                'nav-btn-client',
+                'mobile-client-link'
+            ];
+            publicLandingNavIds.forEach(id => {
+                const button = document.getElementById(id);
+                if (button) {
+                    if (currentUser?.role === 'admin') {
+                        button.classList.add('hidden');
+                    } else {
+                        button.classList.toggle('hidden', nonAdminWorkspaceNavIds.includes(id) && Boolean(currentUser));
+                    }
+                }
+            });
             const authBtn = document.getElementById('auth-main-btn');
             const logoutBtn = document.getElementById('logout-main-btn');
             const userBadge = document.getElementById('user-badge');
@@ -5176,15 +6492,25 @@
                 mobileAuthBtn.onclick = handleLogout;
 
                 if (currentUser.role === 'admin') {
+                    adminNavBtn.style.display = 'inline-flex';
+                    mobileAdminLink.style.display = 'block';
                     adminNavBtn.classList.remove('hidden');
                     mobileAdminLink.classList.remove('hidden');
                     clientNavBtn.classList.add('hidden');
                     mobileClientLink.classList.add('hidden');
+                    userBadge.classList.add('hidden');
+                    mobileProfileLink.classList.add('hidden');
+                    const headerActions = document.getElementById('header-actions');
+                    const logoutBtn = document.getElementById('logout-main-btn');
+                    if (headerActions && logoutBtn) headerActions.insertBefore(adminNavBtn, logoutBtn);
                 } else {
+                    adminNavBtn.style.display = 'none';
+                    mobileAdminLink.style.display = 'none';
                     adminNavBtn.classList.add('hidden');
                     mobileAdminLink.classList.add('hidden');
-                    clientNavBtn.classList.remove('hidden');
-                    mobileClientLink.classList.remove('hidden');
+                    clientNavBtn.classList.add('hidden');
+                    mobileClientLink.classList.add('hidden');
+                    document.getElementById('desktop-nav-links')?.appendChild(adminNavBtn);
                 }
                 mobileAdminAuthButton.classList.remove('hidden');
                 mobileAdminAuthButton.innerText = 'Logout';
@@ -5195,6 +6521,8 @@
                 logoutBtn.classList.remove('flex');
                 userBadge.classList.add('hidden');
                 userBadge.classList.remove('flex');
+                adminNavBtn.style.display = 'none';
+                mobileAdminLink.style.display = 'none';
                 adminNavBtn.classList.add('hidden');
                 mobileAdminLink.classList.add('hidden');
                 clientNavBtn.classList.add('hidden');
@@ -5235,7 +6563,7 @@
                 showToast('Your saved sign-in could not be restored. Please sign in again.', 'error');
             }
             setAuthSessionUI();
-            switchView('home');
+            switchView(currentUser?.role === 'admin' ? 'admin' : 'home');
         }
 
         // --- Admin Dashboard & Pipeline ---
@@ -5946,7 +7274,7 @@
         function switchAdminTab(tab) {
             const panels = {
                 overview: 'admin-overview-panel', orders: 'admin-orders-panel', pickups: 'admin-pickups-panel',
-                products: 'admin-products-panel', customers: 'admin-customers-panel', reports: 'admin-reports-panel', settings: 'admin-settings-panel'
+                products: 'admin-products-panel', promos: 'admin-promos-panel', customers: 'admin-customers-panel', reports: 'admin-reports-panel', settings: 'admin-settings-panel'
             };
             if (!panels[tab]) return;
             adminActiveSection = tab;
@@ -5955,6 +7283,7 @@
             document.getElementById('admin-deposit-alert').classList.toggle('hidden', tab !== 'overview' || !ordersData.some(order => order.status === STATUS_PENDING_DEPOSIT));
             document.querySelectorAll('.admin-section-link').forEach(button => button.classList.toggle('is-active', button.dataset.adminSection === tab));
             if (tab === 'products') renderAdminProducts();
+            if (tab === 'promos') renderAdminPromos();
             if (tab === 'customers' || tab === 'reports') renderAdminCustomersAndReports();
             if (tab === 'overview') renderAdminOverview();
         }
@@ -6312,6 +7641,7 @@
                     : order.status === STATUS_IN_PRODUCTION ? 3
                     : order.status === STATUS_COMPLETED ? 5 : 4;
                 const steps = ['Submitted', 'Pending Deposit', 'In Production', 'Order Done / Schedule Pickup', 'Completed'];
+                const progressPercent = ((completedSteps - 1) / (steps.length - 1)) * 100;
                 const canSchedule = order.status === STATUS_READY_FOR_PICKUP || order.status.startsWith('Pickup Scheduled:');
                 const confirmation = order.status === STATUS_PENDING_DEPOSIT
                     ? `<div class="rounded-xl bg-blue-50 border border-blue-200 p-3 text-xs font-semibold text-blue-900 mt-4">Order #${order.joCode} submitted. Please visit our shop to pay the ${order.paymentPlan === 'full-payment' ? 'full payment' : '50% downpayment'} (₱${order.downpayment.toLocaleString()}) to begin production.</div>`
@@ -6322,8 +7652,21 @@
                             <div><div class="text-xs uppercase font-bold tracking-wider text-brand-blue">${order.joCode}</div><h2 class="font-extrabold text-lg text-slate-900 mt-1">${order.serviceName}</h2><p class="text-xs text-slate-500 mt-1">${order.qty} units · ${order.status}</p></div>
                             <div class="sm:text-right text-xs"><div class="font-bold text-slate-700">Grand total: ₱${order.totalPrice.toLocaleString()}</div><div class="text-amber-700 mt-1">${order.paymentPlan === 'full-payment' ? 'Full payment' : '50% downpayment'}: ₱${order.downpayment.toLocaleString()}</div>${order.paymentPlan === 'full-payment' ? '' : `<div class="font-bold text-slate-800 mt-1">Remaining balance: ₱${(order.balanceDue ?? (order.totalPrice - order.downpayment)).toLocaleString()}</div>`}</div>
                         </div>
-                        <div class="grid grid-cols-5 gap-1 mt-6">
-                            ${steps.map((step, index) => `<div class="text-center"><div class="h-2 rounded-full ${index < completedSteps ? 'bg-brand-blue' : 'bg-slate-200'}"></div><div class="text-[9px] sm:text-[10px] leading-tight mt-2 ${index < completedSteps ? 'font-bold text-brand-blue' : 'text-slate-400'}">${step}</div></div>`).join('')}
+                        <div class="mt-6">
+                            <div class="mb-3 flex items-center justify-between gap-3">
+                                <span class="pending-status-badge rounded-full px-3 py-1 text-[10px] font-black uppercase tracking-wider">${order.status === STATUS_PENDING_DEPOSIT ? 'Pending' : order.status}</span>
+                                <span class="text-[10px] font-bold text-slate-400">${Math.round(progressPercent)}% complete</span>
+                            </div>
+                            <div class="order-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(progressPercent)}" aria-label="Order progress">
+                                <div class="order-progress-fill" style="width:${progressPercent}%"></div>
+                            </div>
+                            <div class="mt-3 grid grid-cols-5 gap-1">
+                                ${steps.map((step, index) => {
+                                    const stepNumber = index + 1;
+                                    const stateClass = stepNumber < completedSteps ? 'is-complete' : stepNumber === completedSteps ? 'is-current' : '';
+                                    return `<div class="order-progress-step ${stateClass} text-center text-[9px] sm:text-[10px] leading-tight text-slate-400">${step}</div>`;
+                                }).join('')}
+                            </div>
                         </div>
                         ${confirmation}
                         ${order.status.startsWith('Pickup Scheduled:') ? `<div class="mt-4 rounded-xl bg-green-50 border border-green-200 p-3 text-xs font-semibold text-green-900">Pickup scheduled: ${formatAppointment(order.pickupDate, order.pickupTime)}. You may reschedule while your pickup window is open.</div>` : ''}
