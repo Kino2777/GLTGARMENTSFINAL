@@ -848,7 +848,6 @@
                 <div id="desktop-nav-links" class="hidden xl:flex shrink-0 items-center gap-4 2xl:gap-7 text-sm font-medium text-slate-600 whitespace-nowrap">
                     <button onclick="switchView('home')" id="nav-btn-home" class="whitespace-nowrap shrink-0 hover:text-brand-blue transition-colors py-2 border-b-2 border-transparent">Home</button>
                     <button onclick="switchView('catalog')" id="nav-btn-catalog" class="public-nav-link whitespace-nowrap shrink-0 hover:text-brand-blue transition-colors py-2 border-b-2 border-transparent">Catalog & Pricing</button>
-                    <button onclick="switchView('order')" id="nav-btn-order" class="public-nav-link whitespace-nowrap shrink-0 hover:text-brand-blue transition-colors py-2 border-b-2 border-transparent">Bulk Order Portal</button>
                     <button onclick="switchView('promos')" id="nav-btn-promos" class="whitespace-nowrap shrink-0 hover:text-brand-blue transition-colors py-2 border-b-2 border-transparent">Promos</button>
                     <button onclick="scrollToPublicSection('best-sellers')" id="nav-btn-best-sellers" class="whitespace-nowrap shrink-0 hover:text-brand-blue transition-colors py-2 border-b-2 border-transparent">Best Sellers</button>
                     <button onclick="switchView('about')" id="nav-btn-about" class="whitespace-nowrap shrink-0 hover:text-brand-blue transition-colors py-2 border-b-2 border-transparent">About</button>
@@ -889,7 +888,6 @@
         <div id="mobile-menu" class="hidden xl:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-4 space-y-2 text-sm">
             <button id="mobile-home-link" onclick="switchView('home'); toggleMobileMenu()" class="block w-full text-left py-2 font-medium text-slate-700 hover:text-brand-blue">Home</button>
             <button id="mobile-catalog-link" onclick="switchView('catalog'); toggleMobileMenu()" class="public-nav-link block w-full text-left py-2 font-medium text-slate-700 hover:text-brand-blue">Catalog & Pricing</button>
-            <button id="mobile-order-link" onclick="switchView('order'); toggleMobileMenu()" class="public-nav-link block w-full text-left py-2 font-medium text-slate-700 hover:text-brand-blue">Bulk Order Portal</button>
             <button id="mobile-promos-link" onclick="switchView('promos'); toggleMobileMenu()" class="block w-full text-left py-2 font-medium text-slate-700 hover:text-brand-blue">Promos</button>
             <button id="mobile-best-sellers-link" onclick="scrollToPublicSection('best-sellers'); toggleMobileMenu()" class="block w-full text-left py-2 font-medium text-slate-700 hover:text-brand-blue">Best Sellers</button>
             <button id="mobile-about-link" onclick="switchView('about'); toggleMobileMenu()" class="block w-full text-left py-2 font-medium text-slate-700 hover:text-brand-blue">About</button>
@@ -1387,7 +1385,6 @@
                         <ul class="mt-3 grid grid-cols-2 gap-2 text-xs text-blue-100">
                             <li><a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'})" class="inline-flex min-h-11 items-center hover:text-[#facc15]">Home</a></li>
                             <li><button type="button" onclick="switchView('catalog')" class="min-h-11 text-left hover:text-[#facc15]">Catalog &amp; Pricing</button></li>
-                            <li><button type="button" onclick="switchView('order')" class="min-h-11 text-left hover:text-[#facc15]">Bulk Order Portal</button></li>
                             <li><button type="button" onclick="switchView('about')" class="min-h-11 text-left hover:text-[#facc15]">About</button></li>
                             <li><a href="#contact-section" class="inline-flex min-h-11 items-center hover:text-[#facc15]">Contact</a></li>
                         </ul>
@@ -1787,7 +1784,7 @@
                 <div class="flex items-center gap-2 text-brand-blue text-xs font-bold uppercase tracking-widest mb-1">
                     <i class="fa-solid fa-box"></i> Client Portal
                 </div>
-                <h1 class="text-3xl font-extrabold text-slate-900 tracking-tight">My Job Orders</h1>
+                <h1 class="text-3xl font-extrabold text-slate-900 tracking-tight">My Orders</h1>
                 <p class="text-slate-600 text-sm">Track production, review your balance, and schedule or reschedule a pickup appointment.</p>
             </div>
             <div id="client-notifications" class="space-y-3 mb-6"></div>
@@ -3180,9 +3177,6 @@
             syncModalScrollLock();
             pauseCategoryAutoplay('order-modal');
             document.getElementById('bulk-order-modal-close').focus();
-            const navButton = document.getElementById('nav-btn-order');
-            if (navButton) navButton.classList.add('text-brand-blue', 'font-bold', 'nav-link-active');
-            document.getElementById('mobile-order-link')?.classList.add('nav-link-active');
         }
 
         function resetBulkOrderForm() {
@@ -3220,9 +3214,6 @@
             resetBulkOrderForm();
             syncModalScrollLock();
             resumeCategoryAutoplay('order-modal');
-            const navButton = document.getElementById('nav-btn-order');
-            if (navButton) navButton.classList.remove('text-brand-blue', 'font-bold', 'nav-link-active');
-            document.getElementById('mobile-order-link')?.classList.remove('nav-link-active');
             if (orderModalReturnFocus?.isConnected) orderModalReturnFocus.focus();
             orderModalReturnFocus = null;
             return true;
@@ -3281,17 +3272,6 @@
             }
             document.querySelectorAll('.view-panel').forEach(panel => panel.classList.add('hidden'));
             document.getElementById(`view-${viewId}`).classList.remove('hidden');
-            const bulkOrderNavButtons = [
-                document.getElementById('nav-btn-order'),
-                document.getElementById('mobile-order-link')
-            ];
-            bulkOrderNavButtons.forEach(button => {
-                if (button) {
-                    const showInUserWorkspace = ['order', 'client', 'profile'].includes(viewId);
-                    const isOrderLink = button.id === 'nav-btn-order' || button.id === 'mobile-order-link';
-                    button.classList.toggle('hidden', isOrderLink ? currentUser?.role === 'admin' : !showInUserWorkspace);
-                }
-            });
             if (viewId === 'home') resumeCategoryAutoplay('view');
             else pauseCategoryAutoplay('view');
             if (viewId === 'client') renderClientDashboard();
@@ -3321,7 +3301,6 @@
                 home: 'mobile-home-link',
                 catalog: 'mobile-catalog-link',
                 promos: 'mobile-promos-link',
-                order: 'mobile-order-link',
                 about: 'mobile-about-link',
                 contact: 'mobile-contact-link',
                 client: 'mobile-client-link',
@@ -6436,22 +6415,18 @@
             const publicLandingNavIds = [
                 'nav-btn-home',
                 'nav-btn-catalog',
-                'nav-btn-order',
-                'nav-btn-client',
                 'nav-btn-promos',
                 'nav-btn-best-sellers',
                 'nav-btn-about',
                 'nav-btn-contact',
                 'mobile-home-link',
                 'mobile-catalog-link',
-                'mobile-order-link',
-                'mobile-client-link',
                 'mobile-promos-link',
                 'mobile-best-sellers-link',
                 'mobile-about-link',
                 'mobile-contact-link'
             ];
-            const nonAdminWorkspaceNavIds = [
+            const customerWorkspaceNavIds = [
                 'nav-btn-client',
                 'mobile-client-link'
             ];
@@ -6461,7 +6436,7 @@
                     if (currentUser?.role === 'admin') {
                         button.classList.add('hidden');
                     } else {
-                        button.classList.toggle('hidden', nonAdminWorkspaceNavIds.includes(id) && Boolean(currentUser));
+                        button.classList.remove('hidden');
                     }
                 }
             });
@@ -6488,6 +6463,9 @@
                 
                 mobileUserStatus.innerText = `${currentUser.name} (${currentUser.role})`;
                 mobileProfileLink.classList.remove('hidden');
+                customerWorkspaceNavIds.forEach(id => {
+                    document.getElementById(id)?.classList.toggle('hidden', currentUser.role !== 'customer');
+                });
                 mobileAuthBtn.innerText = 'Logout';
                 mobileAuthBtn.onclick = handleLogout;
 
@@ -6498,6 +6476,7 @@
                     mobileAdminLink.classList.remove('hidden');
                     clientNavBtn.classList.add('hidden');
                     mobileClientLink.classList.add('hidden');
+                    customerWorkspaceNavIds.forEach(id => document.getElementById(id)?.classList.add('hidden'));
                     userBadge.classList.add('hidden');
                     mobileProfileLink.classList.add('hidden');
                     const headerActions = document.getElementById('header-actions');
@@ -6508,8 +6487,6 @@
                     mobileAdminLink.style.display = 'none';
                     adminNavBtn.classList.add('hidden');
                     mobileAdminLink.classList.add('hidden');
-                    clientNavBtn.classList.add('hidden');
-                    mobileClientLink.classList.add('hidden');
                     document.getElementById('desktop-nav-links')?.appendChild(adminNavBtn);
                 }
                 mobileAdminAuthButton.classList.remove('hidden');
